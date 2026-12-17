@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BADAK KP — Early Warning System Kenaikan Pangkat PNS | BRMP Banten</title>
+<style>
+  :root {
+    --primary: #1b4332;
+    --primary-mid: #2d6a4f;
+    --primary-soft: #e9f5ee;
+    --accent: #d97706;
+    --bg: #f1f5f2;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --red-bg: #fee2e2; --red-tx: #991b1b;
+    --org-bg: #ffedd5; --org-tx: #9a3412;
+    --amb-bg: #fef3c7; --amb-tx: #92400e;
+    --yel-bg: #fef9c3; --yel-tx: #854d0e;
+    --blu-bg: #e0f2fe; --blu-tx: #075985;
+    --grn-bg: #dcfce7; --grn-tx: #166534;
+    --pur-bg: #f3e8ff; --pur-tx: #6b21a8;
+    --gry-bg: #f1f5f9; --gry-tx: #475569;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; }
+
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+    color: #fff; padding: 16px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  }
+  .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: 0.2px; }
+  .brand p { font-size: 12px; opacity: 0.9; margin-top: 2px; }
+  .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .btn {
+    padding: 8px 14px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; font-size: 13px;
+    display: inline-flex; align-items: center; gap: 6px; transition: all .15s; text-decoration: none;
+  }
+  .btn-light { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+  .btn-light:hover { background: rgba(255,255,255,0.28); }
+  .btn-primary { background: var(--primary-mid); color: #fff; }
+  .btn-primary:hover { background: var(--primary); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #b45309; }
+  .btn-wa { background: #16a34a; color: #fff; padding: 5px 10px; font-size: 12px; border-radius: 6px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+  .btn-wa:hover { background: #15803d; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; border: 1px solid var(--border); background: #fff; color: var(--text); cursor: pointer; font-weight: 600; }
+  .btn-sm:hover { background: #f8fafc; border-color: #94a3b8; }
+
+  .container { max-width: 1440px; margin: 18px auto; padding: 0 18px 36px; }
+  .reg-banner {
+    background: #fff; border-left: 4px solid var(--primary-mid); padding: 10px 16px; border-radius: 8px;
+    margin-bottom: 16px; font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .reg-banner strong { color: var(--primary); }
+  .sync-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; background: var(--primary-soft); color: var(--primary);
+  }
+
+  /* KPI Grid */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi-card {
+    background: var(--card); border-radius: 12px; padding: 14px 16px; cursor: pointer;
+    border: 2px solid transparent; box-shadow: 0 2px 6px rgba(0,0,0,0.05); transition: transform .15s, border-color .15s;
+  }
+  .kpi-card:hover { transform: translateY(-2px); }
+  .kpi-card.active { border-color: var(--primary); }
+  .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+  .kpi-val { font-size: 28px; font-weight: 800; margin: 4px 0 2px; }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); }
+
+  /* Toolbar */
+  .toolbar {
+    background: var(--card); padding: 12px 16px; border-radius: 12px; margin-bottom: 16px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+  .filters input, .filters select {
+    padding: 8px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff;
+  }
+  .filters input { min-width: 210px; flex: 1; max-width: 300px; }
+
+  /* Table */
+  .table-wrap {
+    background: var(--card); border-radius: 12px; overflow-x: auto; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 1120px; }
+  thead th {
+    background: var(--primary); color: #fff; padding: 11px 10px; text-align: left; font-size: 12px;
+    font-weight: 600; position: sticky; top: 0; white-space: nowrap;
+  }
+  tbody td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: middle; font-size: 13px; }
+  tbody tr:hover { background: #f8fafc; }
+
+  .badge {
+    display: inline-block; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .b-overdue { background: var(--red-bg); color: var(--red-tx); }
+  .b-kritis  { background: var(--org-bg); color: var(--org-tx); }
+  .b-segera  { background: var(--amb-bg); color: var(--amb-tx); }
+  .b-persiap { background: var(--yel-bg); color: var(--yel-tx); }
+  .b-pantau  { background: var(--blu-bg); color: var(--blu-tx); }
+  .b-aman    { background: var(--grn-bg); color: var(--grn-tx); }
+  .b-formasi { background: var(--pur-bg); color: var(--pur-tx); }
+  .b-nonpns  { background: var(--gry-bg); color: var(--gry-tx); }
+  .tag-nj { background: #fef3c7; color: #92400e; font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px; margin-left: 4px; }
+  .warn-txt { font-size: 11.5px; color: #b45309; margin-top: 2px; }
+
+  /* Personal Profile View (Mode ?nip= dari BADAK Dapeg) */
+  .personal-wrap { max-width: 860px; margin: 0 auto; }
+  .p-card {
+    background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.07); margin-bottom: 16px;
+  }
+  .p-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 18px; }
+  .p-name { font-size: 20px; font-weight: 800; color: var(--primary); }
+  .p-meta { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .p-highlight {
+    background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 12px; padding: 16px 20px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 18px;
+  }
+  .p-hl-item small { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #047857; letter-spacing: 0.4px; }
+  .p-hl-item div { font-size: 17px; font-weight: 800; color: #064e3b; margin-top: 2px; }
+  .prog-wrap { margin: 14px 0 18px; }
+  .prog-bar { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--primary-mid), #10b981); border-radius: 999px; transition: width .3s; }
+  .sim-panel {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 14px;
+  }
+  .checklist { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin-top: 10px; }
+  .checklist li { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 12.5px; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 14px; width: 100%; max-width: 700px; max-height: 92vh; overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-header { padding: 15px 20px; background: var(--primary); color: #fff; display: flex; justify-content: space-between; align-items: center; }
+  .modal-body { padding: 20px; }
+  .modal-footer { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .form-group { display: flex; flex-direction: column; gap: 4px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
+  }
+  .readonly-box {
+    background: #f1f5f9; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;
+    font-size: 12.5px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+  }
+  .sim-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 14px; margin-top: 14px; }
+  .sim-box h4 { color: var(--primary); margin-bottom: 8px; font-size: 13.5px; }
+
+  .loading-box { text-align: center; padding: 48px 20px; background: #fff; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+
+  @media print {
+    header .header-actions, .toolbar, .no-print { display: none !important; }
+    body { background: #fff; font-size: 11px; }
+    .table-wrap { box-shadow: none; }
+    @page { size: A4 landscape; margin: 10mm; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>🦏 BADAK KP — Early Warning System Kenaikan Pangkat</h1>
+    <p>Terintegrasi 2 Arah dengan BADAK Dapeg • BRMP Banten (PerBKN 3/2023 & PerBKN 4/2025)</p>
+  </div>
+  <div class="header-actions no-print" id="headerActions">
+    <button class="btn btn-accent" onclick="loadFromSheet()">🔄 Muat Ulang Dapeg</button>
+    <button class="btn btn-light" onclick="openSyncModal()">⚙ Pengaturan & Migrasi</button>
+    <button class="btn btn-light" onclick="exportCSV()">⬇ Export CSV</button>
+    <button class="btn btn-light" onclick="window.print()">🖨 Cetak A4</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="reg-banner">
+    <div><strong>Regulasi Aktif:</strong> PP 99/2000 jo. PP 12/2002 • PerBKN 3/2023 (AK & Jenjang) • PerBKN 2/2025 • PerBKN 4/2025 (12 Periode KP Tanggal 1/Bulan, Cut-off SIASN Tgl 15 H-1)</div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span class="sync-pill" id="syncBadge">⏳ Menghubungkan ke Data_Pegawai...</span>
+      <span id="todayLabel" style="font-weight:700;color:var(--primary)"></span>
+    </div>
+  </div>
+
+  <!-- Container Utama (bisa berubah ke Mode Profil Pribadi atau Mode Admin EWS) -->
+  <div id="appRoot">
+    <div class="loading-box">
+      <div style="font-size:28px;margin-bottom:8px;">⏳</div>
+      <strong>Memuat data dari BADAK Dapeg (Data_Pegawai + DATA_KP)...</strong>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Edit Admin (Data Master Read-Only dari Dapeg, Data KP Editable + Auto Write-Back) -->
+<div class="modal-backdrop" id="formModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Edit Data KP & Simulasi</h3>
+      <button class="btn btn-light" onclick="closeModal('formModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="editNip">
+      <div class="readonly-box" id="dapegMasterBox"></div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Kategori Jabatan</label>
+          <select id="fKat" onchange="updateSimPreview()">
+            <option value="">-- Belum Diisi --</option>
+            <option value="Keahlian">JF Keahlian</option>
+            <option value="Keterampilan">JF Keterampilan</option>
+            <option value="Bukan JF">Bukan JF (KP Reguler 4 Thn)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Predikat Kinerja (Simulasi / Terakhir)</label>
+          <select id="fPred" onchange="updateSimPreview()">
+            <option value="Sangat Baik">Sangat Baik (150%)</option>
+            <option value="Baik">Baik (100%)</option>
+            <option value="Butuh Perbaikan">Butuh Perbaikan (75%)</option>
+            <option value="Kurang">Kurang (50%)</option>
+            <option value="Sangat Kurang">Sangat Kurang (25%)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>AK Kumulatif Terakhir</label>
+          <input type="number" step="0.001" id="fAk" oninput="updateSimPreview()" placeholder="mis. 125.500">
+        </div>
+        <div class="form-group">
+          <label>Periode AK Terakhir (mis. Desember 2025)</label>
+          <input type="text" id="fPerAk" oninput="updateSimPreview()" placeholder="Desember 2025">
+        </div>
+        <div class="form-group">
+          <label>Status Formasi / Peta Jabatan</label>
+          <select id="fFormasi" onchange="updateSimPreview()">
+            <option value="Tersedia">Tersedia</option>
+            <option value="Perlu Cek">Perlu Cek</option>
+            <option value="Tidak Tersedia">Tidak Tersedia</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Status Uji Kompetensi (Ukom)</label>
+          <select id="fUkom">
+            <option value="Sudah">Sudah Lulus</option>
+            <option value="Belum">Belum Ukom</option>
+            <option value="Perlu Cek">Perlu Cek</option>
+            <option value="Tidak Perlu">Tidak Perlu</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Catatan Admin Kepegawaian</label>
+          <textarea id="fCatatan" rows="2" placeholder="mis. Menunggu formasi Ahli Madya..."></textarea>
+        </div>
+      </div>
+      <div class="sim-box" id="simPreview"></div>
+    </div>
+    <div class="modal-footer">
+      <span id="saveMsg" style="margin-right:auto;font-size:12.5px;font-weight:600;"></span>
+      <button class="btn-sm" onclick="closeModal('formModal')">Batal</button>
+      <button class="btn btn-primary" id="btnSaveEmp" onclick="saveEmployeeAndSync()">💾 Simpan & Sinkron ke Dapeg</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Pengaturan & Migrasi Awal Excel -->
+<div class="modal-backdrop" id="syncModal">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-header">
+      <h3>⚙ Pengaturan Koneksi & Migrasi Awal</h3>
+      <button class="btn btn-light" onclick="closeModal('syncModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group" style="margin-bottom:14px;">
+        <label>URL Web App Apps Script (Pilihan 1 — berakhiran /exec)</label>
+        <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+        <small style="color:var(--muted)">Disimpan di browser ini. Untuk permanen bagi semua pegawai, tempel juga di konstanta <code>GAS_WEBAPP_URL</code> dalam file index.html.</small>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+        <button class="btn btn-primary" onclick="saveGasUrlAndReload()">💾 Simpan URL & Tarik Data</button>
+        <button class="btn btn-accent" onclick="pushAllWriteBack()">⬆ Sinkron Semua Proyeksi ke Dapeg</button>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+      <h4 style="color:var(--primary);margin-bottom:6px;">📥 Migrasi 1-Klik dari File Excel Referensi (45 Pegawai)</h4>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+        Jika tab <code>DATA_KP</code> di Spreadsheet masih kosong, klik tombol ini untuk mencocokkan nama 45 pegawai dari file Excel proyeksi AK dengan <code>Data_Pegawai</code> lalu langsung mengisinya ke <code>DATA_KP</code> + memperbarui kolom <code>Rencana KP</code> &amp; <code>TMT KP</code> di BADAK Dapeg.
+      </p>
+      <button class="btn-sm" onclick="runInitialExcelMigration()">⚡ Isi Awal DATA_KP dari 45 Data Excel</button>
+      <div id="syncStatus" style="margin-top:12px;font-size:12.5px;font-weight:600;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// KONFIGURASI WAJIB (EDIT 2 BARIS INI SEBELUM UPLOAD KE CLOUDFLARE / GITHUB)
+// =========================================================================
+const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwFX-GvY_MWwmMz-lP5AshN6C8G2RdxNiRI2_74uC26f7WOinP40Shji_pSM0IgRIXW/exec';
+const ADMIN_NIPS = 'Banten0123'[
+  // Masukkan NIP Admin Kepegawaian Bagian TU agar tetap melihat semua pegawai saat klik dari Dapeg
+  // Contoh: '198501012010011001'
+];
+const WA_ADMIN_TU = '6285921578957'; // Opsional: No WA Admin TU (format 628xxx) untuk tombol tanya Admin di mode pegawai
+// =========================================================================
+
+// Data referensi AK dari Excel awal (hanya dipakai saat Admin menekan tombol Migrasi 1-Klik)
+const EXCEL_SEED_AK = [{"nama": "Andry Polos, S.Kom., M.Si.", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "ST. Rukmini, S.P., M.Si.", "kat": "Keahlian", "ak": 53.125, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Septi Kusumawati, S.P., M.Sc.", "kat": "Keahlian", "ak": 12.5, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Kartono, S.P., M.Si.", "kat": "Keahlian", "ak": 362.639, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Dewi Haryani, S.Pi., M.Si.", "kat": "Keahlian", "ak": 2.954, "perAk": "Juni 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Rika Jayanti Malik, S.ST., M.Sc.", "kat": "Keahlian", "ak": 18.75, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Dr. Angelita Puji Lestari, S.P., M.Si.", "kat": "Keahlian", "ak": 157.0, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Iin Setyowati, S.P., M.Sc.", "kat": "Keahlian", "ak": 218.652, "perAk": "Juli 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Dewi Widiyastuti, S.P.", "kat": "Keahlian", "ak": 147.154, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Ahmad Fauzan, S.ST., M.P.", "kat": "Keahlian", "ak": 18.75, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "RR. Ragilsari Pertiwi Susianti, S.E.", "kat": "Keahlian", "ak": 100.0, "perAk": "", "pred": "Baik", "formasi": "Tidak Tersedia", "ukom": "Perlu Cek", "catatan": "Tidak Tersedia Peta Jabatan"}, {"nama": "Ahmad Muhtami Alfarizi, A.Md., S.PKP.", "kat": "Keahlian", "ak": 157.225, "perAk": "Desember 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Eka Yuli Susanti, S.ST., M.P.", "kat": "Keahlian", "ak": 91.136, "perAk": "Desember 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Eka Rastiyanto Amrullah, S.P., M.Agr.", "kat": "Keahlian", "ak": 123.337, "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Tian Mulyaqin, S.P., M.Agr.", "kat": "", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Nofri Amin, S.ST., M.P.", "kat": "Keahlian", "ak": 143.065, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Silvia Yuniarti, S.P., M.P.", "kat": "Keahlian", "ak": 105.685, "perAk": "Juni 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Yati Astuti, S.P., M.Si.", "kat": "Keahlian", "ak": 119.792, "perAk": "September 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Rasyid Warsito, A.Md.", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Hijriah Mutmainah, S.P.", "kat": "Keahlian", "ak": 105.479, "perAk": "September 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Sri Lestari, S.TP., M.Si.", "kat": "Keahlian", "ak": 106.231, "perAk": "September 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Nita Winanti, S.P.", "kat": "Keahlian", "ak": 76.045, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Budi Purwono, S.A.P.", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Marharani Sesotyaning Putri, A.Md.", "kat": "Keterampilan", "ak": 51.727, "perAk": "September 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Yusup Sopian Hidayat, S.Tr.P.", "kat": "Keahlian", "ak": 30.209, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Suhartin", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Nurjumatti", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Nina Rosiana", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Nepi Andriani, S.M.", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Usman Wahyudi", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Raden Doni Purnomo Safrul", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Jimmy Hendriansyah, S.M.", "kat": "Keterampilan", "ak": 0.0, "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Dwi Fitriani, A.Md.", "kat": "Keterampilan", "ak": 28.658, "perAk": "Desember 2023", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Adung", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Imron Rohadi", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Asep Sutiawan", "kat": "Keterampilan", "ak": 13.129, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Ani Pullaila, S.P., M.Agr.", "kat": "Keahlian", "ak": 135.742, "perAk": "Desember 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Dhyas Tanjung Prabowo Putri, S.T.P.", "kat": "Keahlian", "ak": 12.5, "perAk": "April 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Riski Sri Mahanani, S.T.P.", "kat": "Keahlian", "ak": 12.5, "perAk": "April 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Ahmad Rohman Firdaus, S.Ak.", "kat": "Keahlian", "ak": 12.5, "perAk": "April 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Dinda Evia Febrianti, S.P.", "kat": "Keahlian", "ak": 12.5, "perAk": "April 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Achmad Fauzan Azhar, S.P.", "kat": "Keahlian", "ak": 12.5, "perAk": "April 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Azwa Nurul A'isyah, S.I.Kom.", "kat": "Keahlian", "ak": 12.5, "perAk": "April 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Muhamad Safari, S.M.", "kat": "Keahlian", "ak": 12.5, "perAk": "April 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Alfian Hanafi, S.T.P.", "kat": "Keahlian", "ak": 12.5, "perAk": "April 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}];
+
+const GOL_ORDER = ['IIA','IIB','IIC','IID','IIIA','IIIB','IIIC','IIID','IVA','IVB','IVC','IVD','IVE'];
+const GOL_LABEL = {
+  IIA:'II/a',IIB:'II/b',IIC:'II/c',IID:'II/d',
+  IIIA:'III/a',IIIB:'III/b',IIIC:'III/c',IIID:'III/d',
+  IVA:'IV/a',IVB:'IV/b',IVC:'IV/c',IVD:'IV/d',IVE:'IV/e'
+};
+const PANGKAT_LABEL = {
+  IIA:'Pengatur Muda', IIB:'Pengatur Muda Tk I', IIC:'Pengatur', IID:'Pengatur Tk I',
+  IIIA:'Penata Muda', IIIB:'Penata Muda Tk I', IIIC:'Penata', IIID:'Penata Tk I',
+  IVA:'Pembina', IVB:'Pembina Tk I', IVC:'Pembina Utama Muda', IVD:'Pembina Utama Madya', IVE:'Pembina Utama'
+};
+const JENJANG_KEAHLIAN = {
+  IIIA:'Ahli Pertama',IIIB:'Ahli Pertama',IIIC:'Ahli Muda',IIID:'Ahli Muda',
+  IVA:'Ahli Madya',IVB:'Ahli Madya',IVC:'Ahli Madya',IVD:'Ahli Utama',IVE:'Ahli Utama'
+};
+const JENJANG_KETERAMPILAN = {
+  IIA:'Pemula',IIB:'Terampil',IIC:'Terampil',IID:'Terampil',
+  IIIA:'Mahir',IIIB:'Mahir',IIIC:'Penyelia',IIID:'Penyelia'
+};
+const AK_REF = {
+  'Pemula':       { kp:15,  kj:15,   koef:3.75, next:'Terampil' },
+  'Terampil':     { kp:20,  kj:60,   koef:5.0,  next:'Mahir' },
+  'Mahir':        { kp:50,  kj:100,  koef:12.5, next:'Penyelia' },
+  'Penyelia':     { kp:100, kj:null, koef:25.0, next:'-' },
+  'Ahli Pertama': { kp:50,  kj:100,  koef:12.5, next:'Ahli Muda' },
+  'Ahli Muda':    { kp:100, kj:200,  koef:25.0, next:'Ahli Madya' },
+  'Ahli Madya':   { kp:150, kj:450,  koef:37.5, next:'Ahli Utama' },
+  'Ahli Utama':   { kp:200, kj:null, koef:50.0, next:'-' }
+};
+const PRED_MULT = { 'Sangat Baik':1.5, 'Baik':1.0, 'Butuh Perbaikan':0.75, 'Kurang':0.5, 'Sangat Kurang':0.25 };
+const BULAN_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const BULAN_SHORT = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+
+const urlParams = new URLSearchParams(window.location.search);
+const urlNip = (urlParams.get('nip') || '').trim();
+const isPersonalMode = Boolean(urlNip) && !ADMIN_NIPS.includes(urlNip);
+
+let employees = [];
+let state = { filterEws: 'ALL', filterKat: 'ALL', filterPns: 'PNS', search: '', sort: 'tmt_asc' };
+
+function getGasUrl() {
+  if (GAS_WEBAPP_URL && !GAS_WEBAPP_URL.includes('TEMPEL_URL')) return GAS_WEBAPP_URL.trim();
+  return (localStorage.getItem('badak_kp_gas_url') || '').trim();
+}
+
+function getToday() {
+  const n = new Date();
+  return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+}
+
+function addMonths(d, m) {
+  const res = new Date(d.getFullYear(), d.getMonth() + m, 1);
+  const lastDay = new Date(res.getFullYear(), res.getMonth() + 1, 0).getDate();
+  res.setDate(Math.min(d.getDate(), lastDay));
+  return res;
+}
+
+function eoMonth(d, addM = 0) {
+  return new Date(d.getFullYear(), d.getMonth() + addM + 1, 0);
+}
+
+function nextKpPeriod(d) {
+  if (!d) return null;
+  if (d.getDate() === 1) return new Date(d.getFullYear(), d.getMonth(), 1);
+  return new Date(d.getFullYear(), d.getMonth() + 1, 1);
+}
+
+function parsePeriodeAk(str) {
+  if (!str) return null;
+  let s = String(str).trim().replace(/–/g, '-');
+  if (s.includes('-')) s = s.split('-').pop().trim();
+  const parts = s.split(/\s+/);
+  if (parts.length < 2) return null;
+  const yr = parseInt(parts[parts.length - 1], 10);
+  const moKey = parts[0].substring(0, 3).toLowerCase();
+  const moIdx = BULAN_ID.findIndex(b => b.substring(0, 3).toLowerCase() === moKey);
+  if (isNaN(yr) || moIdx < 0) return null;
+  return new Date(yr, moIdx + 1, 0);
+}
+
+function fmtDate(d) {
+  if (!d) return '-';
+  return `${d.getDate()} ${BULAN_SHORT[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function fmtDapegDate(d) {
+  if (!d) return '';
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${dd} ${BULAN_ID[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function isPPPK(emp) {
+  const st = `${emp.statusPeg || ''} ${emp.gol || ''}`.toUpperCase();
+  return st.includes('PPPK') || st.includes('P3K') || st.includes('HONORER') || st.includes('PPNPN');
+}
+
+function checkRegulerCeiling(gol, pendidikan) {
+  const p = String(pendidikan || '').toUpperCase();
+  let maxGol = null;
+  if (p.includes('S3') || p.includes('DOKTOR')) maxGol = 'IVB';
+  else if (p.includes('S2') || p.includes('MAGISTER') || p.includes('PROFESI')) maxGol = 'IVA';
+  else if (p.includes('S1') || p.includes('D4') || p.includes('D-IV') || p.includes('SARJANA')) maxGol = 'IIID';
+  else if (p.includes('D3') || p.includes('D-III')) maxGol = 'IIIC';
+  else if (p.includes('SMA') || p.includes('SLTA') || p.includes('SMK') || p.includes('D1') || p.includes('D2')) maxGol = 'IIIB';
+  else if (p.includes('SMP') || p.includes('SLTP')) maxGol = 'IIC';
+  else if (p === 'SD') maxGol = 'IIA';
+  if (!maxGol) return false;
+  return GOL_ORDER.indexOf(gol) >= GOL_ORDER.indexOf(maxGol);
+}
+
+function computeKP(emp, overridePred = null) {
+  const TODAY = getToday();
+  const pred = overridePred || emp.pred || 'Baik';
+
+  if (isPPPK(emp)) {
+    return { ...emp, isNonPns: true, jenjang:'-', nextGol:null, naikJenjang:false, ewsCode:'NONPNS', ewsLabel:'Non-KP (PPPK)', ewsClass:'b-nonpns', warnings:[] };
+  }
+
+  const golIdx = GOL_ORDER.indexOf(emp.gol);
+  const nextGol = (golIdx >= 0 && golIdx + 1 < GOL_ORDER.length) ? GOL_ORDER[golIdx + 1] : null;
+  const tmt = emp.tmt ? new Date(emp.tmt + 'T00:00:00') : null;
+
+  let jenjang = '-', nextJenjang = '-';
+  if (emp.kat === 'Keahlian') {
+    jenjang = JENJANG_KEAHLIAN[emp.gol] || '-';
+    nextJenjang = nextGol ? (JENJANG_KEAHLIAN[nextGol] || '-') : '-';
+  } else if (emp.kat === 'Keterampilan') {
+    jenjang = JENJANG_KETERAMPILAN[emp.gol] || '-';
+    nextJenjang = nextGol ? (JENJANG_KETERAMPILAN[nextGol] || '-') : '-';
+  }
+
+  const naikJenjang = (emp.kat === 'Keahlian' || emp.kat === 'Keterampilan') && nextJenjang !== '-' && nextJenjang !== jenjang;
+  const warnings = [];
+  if (!emp.kat) warnings.push('Kategori jabatan belum diisi');
+  if (!tmt || isNaN(tmt.getTime())) warnings.push('TMT Golongan kosong/invalid di Dapeg');
+
+  let akMin = null, kurangAk = null, akPerTahun = null, tglAkCukup = null, tmtKP = null, bolehTmt = null;
+  const perAkDate = parsePeriodeAk(emp.perAk);
+
+  if ((emp.kat === 'Keahlian' || emp.kat === 'Keterampilan') && AK_REF[jenjang]) {
+    const ref = AK_REF[jenjang];
+    akPerTahun = ref.koef * (PRED_MULT[pred] || 1.0);
+    akMin = naikJenjang ? ref.kj : ref.kp;
+    if (!perAkDate) warnings.push('Periode AK kosong');
+    else if (perAkDate.getFullYear() < TODAY.getFullYear() - 1) warnings.push('Data PAK lama (' + emp.perAk + ')');
+
+    if (nextJenjang === '-' || akMin === null) {
+      warnings.push('Puncak golongan kategori');
+    } else if (tmt && !isNaN(tmt.getTime())) {
+      const akVal = (emp.ak !== '' && emp.ak !== null && !isNaN(parseFloat(emp.ak))) ? parseFloat(emp.ak) : 0;
+      kurangAk = Math.max(0, akMin - akVal);
+      const baseAk = perAkDate || eoMonth(TODAY, 0);
+      if (kurangAk === 0) {
+        tglAkCukup = baseAk;
+      } else {
+        const blnButuh = Math.ceil((kurangAk / akPerTahun) * 12);
+        tglAkCukup = eoMonth(baseAk, blnButuh);
+      }
+      bolehTmt = addMonths(tmt, 24);
+      const tmtAk = nextKpPeriod(tglAkCukup);
+      const tmtMin = nextKpPeriod(bolehTmt);
+      tmtKP = tmtAk > tmtMin ? tmtAk : tmtMin;
+    }
+  } else if (tmt && !isNaN(tmt.getTime())) {
+    if (emp.kat === 'Bukan JF' && checkRegulerCeiling(emp.gol, emp.pendidikan)) {
+      warnings.push('Cek batas pangkat puncak pendidikan (' + emp.pendidikan + ')');
+    }
+    bolehTmt = addMonths(tmt, 48);
+    tmtKP = nextKpPeriod(bolehTmt);
+  }
+
+  const nextActionable = TODAY.getDate() <= 15
+    ? new Date(TODAY.getFullYear(), TODAY.getMonth() + 1, 1)
+    : new Date(TODAY.getFullYear(), TODAY.getMonth() + 2, 1);
+
+  const periodeUsul = tmtKP ? (tmtKP > nextActionable ? tmtKP : nextActionable) : null;
+  const batasBerkas = tmtKP ? addMonths(tmtKP, -2) : null;
+  const sisaBulan = tmtKP ? (tmtKP.getFullYear() - TODAY.getFullYear()) * 12 + (tmtKP.getMonth() - TODAY.getMonth()) : 999;
+
+  let ewsCode = 'AMAN', ewsLabel = 'Aman (>1 Thn)', ewsClass = 'b-aman';
+  if (emp.formasi === 'Tidak Tersedia') {
+    ewsCode = 'FORMASI'; ewsLabel = 'Tertunda Formasi'; ewsClass = 'b-formasi';
+  } else if (!tmtKP) {
+    ewsCode = 'FORMASI'; ewsLabel = 'Cek Data'; ewsClass = 'b-formasi';
+  } else if (tmtKP <= TODAY) {
+    ewsCode = 'TERLAMBAT'; ewsLabel = 'Terlambat / Siap Usul'; ewsClass = 'b-overdue';
+  } else if (sisaBulan <= 2) {
+    ewsCode = 'KRITIS'; ewsLabel = `Kritis (${sisaBulan} Bln)`; ewsClass = 'b-kritis';
+  } else if (sisaBulan <= 3) {
+    ewsCode = 'SEGERA'; ewsLabel = `Segera (H-${sisaBulan} Bln)`; ewsClass = 'b-segera';
+  } else if (sisaBulan <= 6) {
+    ewsCode = 'PERSIAPAN'; ewsLabel = `Persiapan (H-${sisaBulan} Bln)`; ewsClass = 'b-persiap';
+  } else if (sisaBulan <= 12) {
+    ewsCode = 'PANTAU'; ewsLabel = `Pantau (${sisaBulan} Bln)`; ewsClass = 'b-pantau';
+  }
+
+  return {
+    ...emp, pred, isNonPns: false, jenjang, nextGol, nextJenjang, naikJenjang, akPerTahun, akMin, kurangAk,
+    tmtDate: tmt, tglAkCukup, bolehTmt, tmtKP, periodeUsul, batasBerkas, sisaBulan,
+    ewsCode, ewsLabel, ewsClass, warnings
+  };
+}
+
+function buildWaLink(c) {
+  const phone = (c.wa || '').replace(/[^0-9]/g, '');
+  const syaratNJ = c.naikJenjang ? `%0A- Status Naik Jenjang ke *${c.nextJenjang}* (Pastikan Formasi/Peta Jabatan & Ukom)` : '';
+  const akInfo = c.akMin ? `%0A- AK Saat Ini: *${c.ak || 0}* / Minimal: *${c.akMin}* (Kurang: ${c.kurangAk !== null ? c.kurangAk.toFixed(3) : '-'})` : '';
+  const text = `Yth. Bapak/Ibu *${c.nama}*,%0A%0APengingat *BADAK KP BRMP Banten*:%0A- Pangkat Saat Ini: *${GOL_LABEL[c.gol] || c.gol}* → Target: *${GOL_LABEL[c.nextGol] || '-'}*${akInfo}%0A- TMT Proyeksi KP: *${fmtDapegDate(c.tmtKP)}*%0A- Periode Usul Terdekat: *${fmtDate(c.periodeUsul)}*%0A- Batas Berkas Internal TU: *${fmtDate(c.batasBerkas)}*%0A- Status EWS: *${c.ewsLabel}*${syaratNJ}%0A%0AMohon menyiapkan kelengkapan berkas (SKP 2 tahun terakhir, PAK Konversi, SK Pangkat & Jabatan terakhir) ke Bagian Tata Usaha. Terima kasih.`;
+  return phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+}
+
+// ================= LOAD DATA FROM APPS SCRIPT (PILIHAN 1) =================
+async function loadFromSheet() {
+  const url = getGasUrl();
+  const badge = document.getElementById('syncBadge');
+  if (!url) {
+    badge.textContent = '⚠ URL Apps Script belum diatur';
+    document.getElementById('appRoot').innerHTML = `
+      <div class="loading-box">
+        <div style="font-size:32px;margin-bottom:8px;">🔗</div>
+        <h3>Hubungkan BADAK KP ke Apps Script Anda</h3>
+        <p style="color:var(--muted);margin:8px 0 16px;">Klik tombol di bawah untuk menempelkan URL Web App (<code>/exec</code>) dari Pilihan 1.</p>
+        <button class="btn btn-primary" onclick="openSyncModal()">⚙ Masukkan URL Web App</button>
+      </div>`;
+    return;
+  }
+
+  badge.textContent = '⏳ Menyinkronkan dengan Data_Pegawai...';
+  try {
+    const qs = isPersonalMode ? `?nip=${encodeURIComponent(urlNip)}` : '';
+    const res = await fetch(url + qs);
+    const data = await res.json();
+    if (data.status !== 'ok') throw new Error(data.message || 'Respon tidak valid');
+    employees = data.records || [];
+    badge.textContent = `✅ Terhubung Dapeg (${employees.length} pegawai)`;
+    renderApp();
+  } catch (err) {
+    badge.textContent = '❌ Gagal terhubung ke Sheet';
+    document.getElementById('appRoot').innerHTML = `
+      <div class="loading-box">
+        <div style="font-size:28px;margin-bottom:8px;">❌</div>
+        <strong>Gagal memuat data: ${err.message}</strong>
+        <p style="color:var(--muted);margin:8px 0 14px;">Pastikan URL Web App benar dan akses deployment diatur ke <em>Anyone</em>.</p>
+        <button class="btn btn-primary" onclick="openSyncModal()">⚙ Periksa URL</button>
+      </div>`;
+  }
+}
+
+function renderApp() {
+  if (isPersonalMode) {
+    document.getElementById('headerActions').innerHTML = `
+      <button class="btn btn-light" onclick="window.print()">🖨 Cetak Proyeksi Saya</button>
+      <button class="btn btn-light" onclick="window.close()">✕ Tutup</button>
+    `;
+    renderPersonalView();
+  } else {
+    renderAdminView();
+  }
+}
+
+// ================= MODE 1: PROFIL PRIBADI (?nip= DARI BADAK DAPEG) =================
+function renderPersonalView(simPred = null) {
+  const root = document.getElementById('appRoot');
+  const emp = employees.find(e => String(e.nip).trim() === urlNip) || employees[0];
+  if (!emp) {
+    root.innerHTML = `<div class="loading-box"><strong>Data pegawai dengan NIP ${urlNip} tidak ditemukan di Data_Pegawai.</strong></div>`;
+    return;
+  }
+
+  const c = computeKP(emp, simPred);
+  const pct = (c.akMin && c.ak !== '') ? Math.min(100, Math.round((Number(c.ak) / c.akMin) * 100)) : 0;
+  const waAdminHref = WA_ADMIN_TU
+    ? `https://wa.me/${WA_ADMIN_TU}?text=${encodeURIComponent('Halo Admin TU BRMP Banten, saya ' + c.nama + ' (NIP ' + c.nip + ') ingin konfirmasi proyeksi KP saya di BADAK KP.')}`
+    : '';
+
+  root.innerHTML = `
+    <div class="personal-wrap">
+      <div class="p-card">
+        <div class="p-header">
+          <div>
+            <div class="p-name">${c.nama}</div>
+            <div class="p-meta">NIP: <strong>${c.nip}</strong> • ${c.jabatan || '-'} • ${c.unit || 'BRMP Banten'}</div>
+            <div class="p-meta">Pangkat Saat Ini: <strong>${PANGKAT_LABEL[c.gol] || ''} (${GOL_LABEL[c.gol] || c.gol})</strong> • TMT: <strong>${fmtDapegDate(c.tmtDate) || '-'}</strong></div>
+          </div>
+          <span class="badge ${c.ewsClass}" style="font-size:13px;padding:6px 14px;">${c.ewsLabel}</span>
+        </div>
+
+        ${c.isNonPns ? `
+          <div style="padding:16px;background:#f8fafc;border-radius:10px;color:var(--muted);">
+            Status kepegawaian Anda tercatat sebagai <strong>${c.statusPeg}</strong>, sehingga tidak termasuk dalam skema Kenaikan Pangkat PNS.
+          </div>
+        ` : `
+          <div class="p-highlight">
+            <div class="p-hl-item">
+              <small>PROYEKSI KENAIKAN PANGKAT</small>
+              <div>${PANGKAT_LABEL[c.nextGol] || '-'}, ${GOL_LABEL[c.nextGol] || '-'}</div>
+              ${c.naikJenjang ? `<span class="tag-nj" style="margin-left:0;margin-top:4px;display:inline-block;">Sekaligus Naik Jenjang → ${c.nextJenjang}</span>` : ''}
+            </div>
+            <div class="p-hl-item">
+              <small>TMT PROYEKSI KP (PERBKN 4/2025)</small>
+              <div>${fmtDapegDate(c.tmtKP) || '-'}</div>
+            </div>
+            <div class="p-hl-item">
+              <small>PERIODE USUL TERDEKAT</small>
+              <div>${fmtDate(c.periodeUsul)}</div>
+            </div>
+            <div class="p-hl-item">
+              <small>BATAS BERKAS INTERNAL TU</small>
+              <div>${fmtDate(c.batasBerkas)}</div>
+            </div>
+          </div>
+
+          ${c.akMin ? `
+            <div class="prog-wrap">
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;">
+                <span>Capaian Angka Kredit (${c.jenjang} — per ${c.perAk || 'belum diisi'})</span>
+                <span>${c.ak !== '' ? Number(c.ak).toFixed(3) : '0'} / ${c.akMin} AK (${pct}%)</span>
+              </div>
+              <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:5px;">
+                <span>Kekurangan AK: <strong>${c.kurangAk !== null ? c.kurangAk.toFixed(3) : '-'}</strong></span>
+                <span>Perolehan AK/Thn (${c.pred}): <strong>${c.akPerTahun ? c.akPerTahun.toFixed(2) : '-'}</strong></span>
+              </div>
+            </div>
+
+            <div class="sim-panel no-print">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+                <div>
+                  <strong>🎯 Simulasi "What-If" Predikat Kinerja</strong>
+                  <div style="font-size:12px;color:var(--muted);">Coba ubah predikat kinerja untuk melihat percepatan TMT KP Anda (tidak mengubah data resmi):</div>
+                </div>
+                <select onchange="renderPersonalView(this.value)" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);font-weight:600;">
+                  ${['Sangat Baik','Baik','Butuh Perbaikan','Kurang','Sangat Kurang'].map(p =>
+                    `<option value="${p}" ${c.pred === p ? 'selected' : ''}>${p} (${PRED_MULT[p]*100}%)</option>`
+                  ).join('')}
+                </select>
+              </div>
+            </div>
+          ` : `
+            <div style="padding:12px 14px;background:#f8fafc;border-radius:10px;font-size:13px;color:var(--muted);margin-bottom:14px;">
+              Jalur <strong>KP Reguler (4 Tahun)</strong> — tidak memerlukan Angka Kredit. Syarat utama: 4 tahun dalam pangkat terakhir &amp; SKP 2 tahun terakhir bernilai minimal Baik.
+            </div>
+          `}
+
+          ${c.warnings.length || c.catatan ? `
+            <div style="margin-top:14px;padding:10px 14px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;font-size:12.5px;color:#92400e;">
+              <strong>Catatan Penting:</strong> ${[...c.warnings, c.catatan].filter(Boolean).join(' • ')}
+            </div>
+          ` : ''}
+
+          <div style="margin-top:18px;">
+            <strong style="color:var(--primary);font-size:13.5px;">📋 Daftar Kelengkapan Berkas KP (Siapkan H-2 Bulan sebelum TMT)</strong>
+            <ul class="checklist">
+              <li>✅ SK Pangkat Terakhir &amp; SK Jabatan</li>
+              <li>✅ SKP 2 Tahun Terakhir (min. Baik)</li>
+              ${c.akMin ? '<li>✅ PAK Konversi &amp; Integrasi (PerBKN 3/2023)</li>' : ''}
+              ${c.naikJenjang ? `<li>✅ Sertifikat Lulus Uji Kompetensi (${c.ukom})</li><li>✅ Ketersediaan Formasi/Peta Jabatan (${c.formasi})</li>` : ''}
+              <li>✅ Ijazah &amp; Transkrip (jika penyesuaian/pencantuman gelar)</li>
+            </ul>
+          </div>
+
+          ${waAdminHref ? `<div style="margin-top:16px;" class="no-print"><a class="btn-wa" href="${waAdminHref}" target="_blank">💬 Hubungi Admin Kepegawaian Bagian TU</a></div>` : ''}
+        `}
+      </div>
+    </div>
+  `;
+}
+
+// ================= MODE 2: DASHBOARD ADMIN EWS =================
+function renderAdminView() {
+  const root = document.getElementById('appRoot');
+  const computed = employees.map(e => computeKP(e));
+  const pnsOnly = computed.filter(c => !c.isNonPns);
+
+  const counts = { ALL: pnsOnly.length, TERLAMBAT:0, KRITIS:0, SEGERA:0, PERSIAPAN:0, PANTAU:0, AMAN:0, FORMASI:0 };
+  pnsOnly.forEach(c => { if (counts[c.ewsCode] !== undefined) counts[c.ewsCode]++; });
+
+  const kpiCards = [
+    { code:'ALL', label:'Total PNS', val:counts.ALL, sub:`dari ${computed.length} pegawai Dapeg`, color:'#1b4332' },
+    { code:'TERLAMBAT', label:'Terlambat / Siap Usul', val:counts.TERLAMBAT, sub:'Segera usul SIASN', color:'#991b1b' },
+    { code:'KRITIS', label:'Kritis (≤ 2 Bln)', val:counts.KRITIS, sub:'Cut-off tgl 15 H-1', color:'#9a3412' },
+    { code:'SEGERA', label:'Segera (H-3 Bln)', val:counts.SEGERA, sub:'Kumpulkan berkas TU', color:'#92400e' },
+    { code:'PERSIAPAN', label:'Persiapan (H-6 Bln)', val:counts.PERSIAPAN, sub:'Cek PAK/Formasi/Ukom', color:'#854d0e' },
+    { code:'PANTAU', label:'Pantau (≤ 1 Thn)', val:counts.PANTAU, sub:'Proyeksi 12 bln', color:'#075985' },
+    { code:'FORMASI', label:'Tertunda / Cek', val:counts.FORMASI, sub:'Formasi / Data kosong', color:'#6b21a8' },
+  ];
+
+  let list = computed.filter(c => {
+    if (state.filterPns === 'PNS' && c.isNonPns) return false;
+    if (state.filterEws !== 'ALL' && c.ewsCode !== state.filterEws) return false;
+    if (state.filterKat !== 'ALL' && c.kat !== state.filterKat) return false;
+    if (state.search) {
+      const hay = `${c.nama} ${c.nip} ${GOL_LABEL[c.gol]||''} ${c.jenjang} ${c.unit} ${c.ewsLabel}`.toLowerCase();
+      if (!hay.includes(state.search)) return false;
+    }
+    return true;
+  });
+
+  if (state.sort === 'tmt_asc') list.sort((a,b) => (a.tmtKP ? a.tmtKP.getTime() : 9e15) - (b.tmtKP ? b.tmtKP.getTime() : 9e15));
+  else if (state.sort === 'nama_asc') list.sort((a,b) => a.nama.localeCompare(b.nama));
+  else list.sort((a,b) => a.id - b.id);
+
+  root.innerHTML = `
+    <div class="kpi-grid">
+      ${kpiCards.map(k => `
+        <div class="kpi-card ${state.filterEws === k.code ? 'active' : ''}" onclick="setFilter('filterEws','${k.code}')">
+          <div class="kpi-label" style="color:${k.color}">${k.label}</div>
+          <div class="kpi-val" style="color:${k.color}">${k.val}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="toolbar no-print">
+      <div class="filters">
+        <input type="text" id="searchBox" value="${state.search}" placeholder="Cari nama, NIP, golongan, unit kerja..." oninput="setSearch(this.value)">
+        <select onchange="setFilter('filterEws', this.value)">
+          <option value="ALL" ${state.filterEws==='ALL'?'selected':''}>Semua Status EWS</option>
+          <option value="TERLAMBAT" ${state.filterEws==='TERLAMBAT'?'selected':''}>🔴 Terlambat / Siap Usul</option>
+          <option value="KRITIS" ${state.filterEws==='KRITIS'?'selected':''}>🟠 Kritis (≤ 2 Bln)</option>
+          <option value="SEGERA" ${state.filterEws==='SEGERA'?'selected':''}>🟡 Segera (H-3 Bln)</option>
+          <option value="PERSIAPAN" ${state.filterEws==='PERSIAPAN'?'selected':''}>🟨 Persiapan (H-6 Bln)</option>
+          <option value="PANTAU" ${state.filterEws==='PANTAU'?'selected':''}>🔵 Pantau (≤ 1 Thn)</option>
+          <option value="AMAN" ${state.filterEws==='AMAN'?'selected':''}>🟢 Aman (> 1 Thn)</option>
+          <option value="FORMASI" ${state.filterEws==='FORMASI'?'selected':''}>🟣 Tertunda / Cek Data</option>
+        </select>
+        <select onchange="setFilter('filterKat', this.value)">
+          <option value="ALL" ${state.filterKat==='ALL'?'selected':''}>Semua Kategori</option>
+          <option value="Keahlian" ${state.filterKat==='Keahlian'?'selected':''}>JF Keahlian</option>
+          <option value="Keterampilan" ${state.filterKat==='Keterampilan'?'selected':''}>JF Keterampilan</option>
+          <option value="Bukan JF" ${state.filterKat==='Bukan JF'?'selected':''}>Bukan JF (Reguler)</option>
+          <option value="" ${state.filterKat===''?'selected':''}>Belum Diisi</option>
+        </select>
+        <select onchange="setFilter('filterPns', this.value)">
+          <option value="PNS" ${state.filterPns==='PNS'?'selected':''}>Hanya PNS (Eligible KP)</option>
+          <option value="ALL" ${state.filterPns==='ALL'?'selected':''}>Tampilkan Semua (termasuk PPPK)</option>
+        </select>
+        <select onchange="setFilter('sort', this.value)">
+          <option value="tmt_asc" ${state.sort==='tmt_asc'?'selected':''}>Urut: TMT KP Terdekat</option>
+          <option value="nama_asc" ${state.sort==='nama_asc'?'selected':''}>Urut: Nama (A-Z)</option>
+          <option value="no_asc" ${state.sort==='no_asc'?'selected':''}>Urut: Baris Dapeg</option>
+        </select>
+      </div>
+      <button class="btn-sm" onclick="resetFilters()">Reset</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Pegawai &amp; NIP</th>
+            <th>Gol &amp; TMT<br><small>(Dari Dapeg)</small></th>
+            <th>Kategori / Jenjang</th>
+            <th>AK Kumulatif / Min</th>
+            <th>Target Gol</th>
+            <th>TMT Proyeksi KP<br><small>(PerBKN 4/2025)</small></th>
+            <th>Periode Usul<br><small>Terdekat</small></th>
+            <th>Batas Berkas<br><small>(H-2 Internal)</small></th>
+            <th>Status EWS</th>
+            <th class="no-print">Aksi &amp; WA</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${list.length ? list.map((c, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td>
+                <strong>${c.nama}</strong>
+                <div style="font-size:11.5px;color:var(--muted)">NIP ${c.nip} • ${c.unit || '-'}</div>
+                ${c.catatan ? `<div class="warn-txt">📝 ${c.catatan}</div>` : ''}
+                ${c.warnings.length ? `<div class="warn-txt">⚠ ${c.warnings.join(' • ')}</div>` : ''}
+              </td>
+              <td><strong>${GOL_LABEL[c.gol] || c.gol || '-'}</strong><br><small style="color:var(--muted)">TMT ${fmtDate(c.tmtDate)}</small></td>
+              <td>${c.isNonPns ? c.statusPeg : (c.kat || '<em>Belum Diisi</em>')}<br><small style="color:var(--muted)">${c.jenjang}</small></td>
+              <td>
+                ${c.akMin ? `<strong>${c.ak !== '' ? Number(c.ak).toFixed(3) : '0'}</strong> / ${c.akMin}<br><small style="color:var(--muted)">Kurang: ${c.kurangAk !== null ? c.kurangAk.toFixed(3) : '-'} (${c.perAk || '-'})</small>` : (c.isNonPns ? '-' : '<span style="color:var(--muted)">KP Reguler (4 Thn)</span>')}
+              </td>
+              <td>
+                <strong>${GOL_LABEL[c.nextGol] || '-'}</strong>
+                ${c.naikJenjang ? `<span class="tag-nj">Naik Jenjang</span><br><small style="color:var(--muted)">→ ${c.nextJenjang}</small>` : ''}
+              </td>
+              <td><strong style="color:var(--primary)">${fmtDate(c.tmtKP)}</strong></td>
+              <td><strong>${fmtDate(c.periodeUsul)}</strong></td>
+              <td>${fmtDate(c.batasBerkas)}</td>
+              <td><span class="badge ${c.ewsClass}">${c.ewsLabel}</span></td>
+              <td class="no-print" style="white-space:nowrap;">
+                ${c.isNonPns ? '<span style="color:var(--muted);font-size:11.5px;">-</span>' : `
+                  <button class="btn-sm" onclick="openFormModal('${c.nip}')">✏ Edit KP</button>
+                  <a class="btn-wa" href="${buildWaLink(c)}" target="_blank">💬 WA</a>
+                `}
+              </td>
+            </tr>
+          `).join('') : '<tr><td colspan="11" style="text-align:center;padding:28px;color:var(--muted);">Tidak ada data yang cocok dengan filter.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function setFilter(key, val) { state[key] = val; renderAdminView(); }
+function setSearch(val) { state.search = val.toLowerCase(); renderAdminView(); const el = document.getElementById('searchBox'); if (el) { el.focus(); el.setSelectionRange(val.length, val.length); } }
+function resetFilters() { state = { filterEws:'ALL', filterKat:'ALL', filterPns:'PNS', search:'', sort:'tmt_asc' }; renderAdminView(); }
+
+// ================= MODAL EDIT & 2-WAY WRITE-BACK =================
+function openFormModal(nip) {
+  const emp = employees.find(e => String(e.nip).trim() === String(nip).trim());
+  if (!emp) return;
+  document.getElementById('editNip').value = emp.nip;
+  document.getElementById('modalTitle').textContent = 'Edit Data KP — ' + emp.nama;
+  document.getElementById('saveMsg').textContent = '';
+
+  document.getElementById('dapegMasterBox').innerHTML = `
+    <div><strong>NIP:</strong> ${emp.nip}</div>
+    <div><strong>Golongan &amp; TMT:</strong> ${GOL_LABEL[emp.gol] || emp.gol} (${emp.tmt || '-'})</div>
+    <div><strong>Jabatan:</strong> ${emp.jabatan || '-'}</div>
+    <div><strong>Pendidikan / Unit:</strong> ${emp.pendidikan || '-'} / ${emp.unit || '-'}</div>
+    <div style="grid-column:1/-1;color:var(--primary-mid);font-size:11.5px;">🔒 Data master di atas ditarik otomatis dari <strong>BADAK Dapeg (Data_Pegawai)</strong> untuk mencegah duplikasi.</div>
+  `;
+
+  document.getElementById('fKat').value = emp.kat || '';
+  document.getElementById('fPred').value = emp.pred || 'Baik';
+  document.getElementById('fAk').value = emp.ak;
+  document.getElementById('fPerAk').value = emp.perAk || '';
+  document.getElementById('fFormasi').value = emp.formasi || 'Perlu Cek';
+  document.getElementById('fUkom').value = emp.ukom || 'Perlu Cek';
+  document.getElementById('fCatatan').value = emp.catatan || '';
+
+  updateSimPreview();
+  document.getElementById('formModal').classList.add('open');
+}
+
+function updateSimPreview() {
+  const nip = document.getElementById('editNip').value;
+  const emp = employees.find(e => String(e.nip).trim() === String(nip).trim());
+  if (!emp) return;
+  const tmp = {
+    ...emp,
+    kat: document.getElementById('fKat').value,
+    pred: document.getElementById('fPred').value,
+    ak: document.getElementById('fAk').value,
+    perAk: document.getElementById('fPerAk').value,
+    formasi: document.getElementById('fFormasi').value
+  };
+  const c = computeKP(tmp);
+  document.getElementById('simPreview').innerHTML = `
+    <h4>📊 Preview Proyeksi Otomatis (Akan langsung ditulis balik ke BADAK Dapeg)</h4>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12.5px;">
+      <div>Rencana KP (Dapeg): <strong>${PANGKAT_LABEL[c.nextGol] || '-'}, ${GOL_LABEL[c.nextGol] || '-'}</strong></div>
+      <div>TMT KP (Dapeg): <strong style="color:var(--primary)">${fmtDapegDate(c.tmtKP) || '-'}</strong></div>
+      <div>AK/Tahun (${tmp.pred}): <strong>${c.akPerTahun ? c.akPerTahun.toFixed(2) : '-'}</strong></div>
+      <div>Kurang AK: <strong>${c.kurangAk !== null ? c.kurangAk.toFixed(3) : '-'}</strong></div>
+      <div>Status Naik Jenjang: <strong>${c.naikJenjang ? 'Ya → ' + c.nextJenjang : 'Tidak'}</strong></div>
+      <div>Status EWS: <span class="badge ${c.ewsClass}">${c.ewsLabel}</span></div>
+    </div>
+  `;
+}
+
+async function saveEmployeeAndSync() {
+  const nip = document.getElementById('editNip').value;
+  const idx = employees.findIndex(e => String(e.nip).trim() === String(nip).trim());
+  if (idx < 0) return;
+
+  const updated = {
+    ...employees[idx],
+    kat: document.getElementById('fKat').value,
+    pred: document.getElementById('fPred').value,
+    ak: document.getElementById('fAk').value === '' ? '' : parseFloat(document.getElementById('fAk').value),
+    perAk: document.getElementById('fPerAk').value.trim(),
+    formasi: document.getElementById('fFormasi').value,
+    ukom: document.getElementById('fUkom').value,
+    catatan: document.getElementById('fCatatan').value.trim()
+  };
+
+  const c = computeKP(updated);
+  const payload = { ...updated, nextGol: c.nextGol || '', tmtKpLabel: fmtDapegDate(c.tmtKP) };
+
+  const url = getGasUrl();
+  const msg = document.getElementById('saveMsg');
+  const btn = document.getElementById('btnSaveEmp');
+  btn.disabled = true;
+  msg.textContent = '⏳ Menyimpan ke DATA_KP & Data_Pegawai...';
+
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      body: JSON.stringify({ record: payload })
+    });
+    const data = await res.json();
+    if (data.status !== 'ok') throw new Error(data.message);
+    employees[idx] = updated;
+    msg.textContent = '✅ Tersimpan & sinkron ke Dapeg!';
+    setTimeout(() => { closeModal('formModal'); renderAdminView(); }, 500);
+  } catch (err) {
+    msg.textContent = '❌ Gagal simpan: ' + err.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// ================= PENGATURAN, WRITE-BACK MASSAL & MIGRASI 45 EXCEL =================
+function openSyncModal() {
+  document.getElementById('gasUrlInput').value = getGasUrl();
+  document.getElementById('syncStatus').textContent = '';
+  document.getElementById('syncModal').classList.add('open');
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function saveGasUrlAndReload() {
+  const u = document.getElementById('gasUrlInput').value.trim();
+  if (!u) return alert('Tempelkan URL Web App terlebih dahulu.');
+  localStorage.setItem('badak_kp_gas_url', u);
+  closeModal('syncModal');
+  loadFromSheet();
+}
+
+async function pushAllWriteBack() {
+  const url = getGasUrl();
+  if (!url) return alert('URL Apps Script belum diisi.');
+  const st = document.getElementById('syncStatus');
+  const pnsList = employees.filter(e => !isPPPK(e));
+  if (!confirm(`Sinkronkan proyeksi Rencana KP & TMT KP untuk ${pnsList.length} PNS ke DATA_KP dan Data_Pegawai?`)) return;
+
+  st.textContent = '⏳ Mengirim proyeksi seluruh PNS ke Google Sheets...';
+  try {
+    const records = pnsList.map(e => {
+      const c = computeKP(e);
+      return { ...e, nextGol: c.nextGol || '', tmtKpLabel: fmtDapegDate(c.tmtKP) };
+    });
+    const res = await fetch(url, { method: 'POST', body: JSON.stringify({ records }) });
+    const data = await res.json();
+    st.textContent = data.status === 'ok' ? '✅ ' + data.message : '❌ ' + data.message;
+  } catch (err) {
+    st.textContent = '❌ Gagal: ' + err.message;
+  }
+}
+
+function cleanNameKey(s) {
+  // Ambil nama inti sebelum koma pertama, hapus gelar depan umum (Dr., Ir., Hj., RR., ST.)
+  return String(s || '').split(',')[0]
+    .replace(/\b(dr\.?|ir\.?|hj\.?|h\.?|rr\.?|st\.?)\s+/gi, '')
+    .replace(/[^a-z]/gi, '').toLowerCase();
+}
+
+async function runInitialExcelMigration() {
+  const url = getGasUrl();
+  if (!url) return alert('URL Apps Script belum diisi.');
+  if (!employees.length) return alert('Muat data dari Data_Pegawai terlebih dahulu.');
+
+  const seedMap = {};
+  EXCEL_SEED_AK.forEach(s => { seedMap[cleanNameKey(s.nama)] = s; });
+
+  const matched = [];
+  employees.forEach(emp => {
+    if (isPPPK(emp)) return;
+    const key = cleanNameKey(emp.nama);
+    const seed = seedMap[key];
+    if (seed) {
+      const merged = { ...emp, kat: seed.kat, ak: seed.ak, perAk: seed.perAk, pred: seed.pred, formasi: seed.formasi, ukom: seed.ukom, catatan: seed.catatan };
+      const c = computeKP(merged);
+      matched.push({ ...merged, nextGol: c.nextGol || '', tmtKpLabel: fmtDapegDate(c.tmtKP) });
+    }
+  });
+
+  if (!matched.length) {
+    document.getElementById('syncStatus').textContent = '⚠ Tidak ada nama yang cocok dengan data Excel.';
+    return;
+  }
+  if (!confirm(`Ditemukan ${matched.length} pegawai cocok antara Excel & Data_Pegawai. Isi otomatis ke DATA_KP & perbarui Rencana KP / TMT KP di Data_Pegawai?`)) return;
+
+  const st = document.getElementById('syncStatus');
+  st.textContent = `⏳ Mengisi ${matched.length} pegawai ke Google Sheets...`;
+  try {
+    const res = await fetch(url, { method: 'POST', body: JSON.stringify({ records: matched }) });
+    const data = await res.json();
+    if (data.status === 'ok') {
+      st.textContent = `✅ Migrasi selesai! ${data.message}`;
+      await loadFromSheet();
+    } else throw new Error(data.message);
+  } catch (err) {
+    st.textContent = '❌ Gagal migrasi: ' + err.message;
+  }
+}
+
+function exportCSV() {
+  const computed = employees.filter(e => !isPPPK(e)).map(e => computeKP(e));
+  const headers = ['No','NIP','Nama','Unit Kerja','Gol','TMT','Kategori','Jenjang','AK','Periode AK','Predikat','Rencana KP','Naik Jenjang','TMT Proyeksi KP','Periode Usul','Batas Berkas H-2','Status EWS','Catatan'];
+  const rows = computed.map((c,i) => [
+    i+1, "'"+c.nip, c.nama, c.unit, GOL_LABEL[c.gol]||c.gol, c.tmt, c.kat, c.jenjang, c.ak, c.perAk, c.pred,
+    c.nextGol ? `${PANGKAT_LABEL[c.nextGol]}, ${GOL_LABEL[c.nextGol]}` : '-',
+    c.naikJenjang ? 'Ya ('+c.nextJenjang+')' : 'Tidak',
+    fmtDapegDate(c.tmtKP), fmtDate(c.periodeUsul), fmtDate(c.batasBerkas), c.ewsLabel, c.catatan
+  ].map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(','));
+  const blob = new Blob(['\uFEFF' + headers.join(',') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'BADAK_KP_EWS_BRMP_Banten.csv';
+  a.click();
+}
+
+// Init
+const today = getToday();
+document.getElementById('todayLabel').textContent = `${today.getDate()} ${BULAN_ID[today.getMonth()]} ${today.getFullYear()}`;
+loadFromSheet();
+</script>
+</body>
+</html>
