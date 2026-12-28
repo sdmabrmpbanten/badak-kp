@@ -1242,5 +1242,64 @@ const today = getToday();
 document.getElementById('todayLabel').textContent = `${today.getDate()} ${BULAN_ID[today.getMonth()]} ${today.getFullYear()}`;
 initAuth();
 </script>
+
+<!-- MODUL PENERIMA ONE-TIME SSO TOKEN (?sso=SSO_...) DARI BADAK DAPEG -->
+<script>
+(async function handleBadakDapegSso() {
+  const params = new URLSearchParams(window.location.search);
+  const ssoToken = (params.get('sso') || params.get('ssoToken') || '').trim();
+  if (!ssoToken) return;
+
+  // Bersihkan ?sso= dari address bar agar refresh halaman tidak memakai ulang token yang sudah hangus
+  try { window.history.replaceState({}, '', window.location.pathname); } catch (_) {}
+
+  const gasUrl = getGasUrl();
+  if (!gasUrl) return;
+
+  const badge = document.getElementById('syncBadge');
+  const root  = document.getElementById('appRoot');
+  if (badge) badge.textContent = '⏳ Memverifikasi tiket SSO...';
+  if (root) {
+    root.innerHTML = `
+      <div class="loading-box">
+        <div style="font-size:28px;margin-bottom:8px;">🔐</div>
+        <strong>Memverifikasi tiket SSO dari BADAK Dapeg...</strong>
+      </div>`;
+  }
+
+  try {
+    sessionStorage.removeItem('badak_kp_session');
+    const res = await fetch(gasUrl, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'loginSso', ssoToken: ssoToken })
+    });
+    const text = await res.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch (_) {
+      throw new Error('Respon server bukan JSON. Pastikan BADAK_KP_Backend sudah di-deploy (New version) dan izinkanUrlFetch sudah dijalankan.');
+    }
+    if (data.status !== 'ok' || !data.nip) {
+      throw new Error(data.message || 'Tiket SSO tidak valid atau sudah kedaluwarsa.');
+    }
+
+    const cleanNip = String(data.nip).replace(/\D/g, '');
+    const role = (data.role === 'admin' || ADMIN_NIPS.includes(cleanNip)) ? 'admin' : 'pegawai';
+
+    currentSession = {
+      nip: cleanNip,
+      nama: data.nama || '',
+      role: role,
+      fromDapeg: true
+    };
+    sessionStorage.setItem('badak_kp_session', JSON.stringify(currentSession));
+    await loadDataForSession();
+  } catch (err) {
+    renderLoginScreen('Verifikasi SSO gagal: ' + err.message + ' — Silakan klik ulang dari BADAK Dapeg atau login manual.');
+  }
+})();
+</script>
+
 </body>
 </html>
