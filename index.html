@@ -378,7 +378,7 @@ let employees = [];
 let state = { filterEws: 'ALL', filterKat: 'ALL', filterPns: 'PNS', search: '', sort: 'tmt_asc' };
 
 function getGasUrl() {
-  if (GAS_WEBAPP_URL && !GAS_WEBAPP_URL.includes('TEMPEL_URL')) return GAS_WEBAPP_URL;
+  if (GAS_WEBAPP_URL && !GAS_WEBAPP_URL.includes('https://script.google.com/macros/s/AKfycbw-zQvO1J_zoGT6vtwgUDRy8j5ihHTKSaURajckfzQMic6KBq95fXW4kjC9ptB2YGE1cg/exec')) return GAS_WEBAPP_URL;
   return (localStorage.getItem('badak_kp_gas_url') || '').trim();
 }
 
