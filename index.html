@@ -25,7 +25,7 @@
     --gry-bg: #f1f5f9; --gry-tx: #475569;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-  body { background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; }
+  body { background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; min-height: 100vh; }
 
   header {
     background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
@@ -35,6 +35,10 @@
   .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: 0.2px; }
   .brand p { font-size: 12px; opacity: 0.9; margin-top: 2px; }
   .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .role-chip {
+    background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35);
+    padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff;
+  }
 
   .btn {
     padding: 8px 14px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; font-size: 13px;
@@ -46,6 +50,8 @@
   .btn-primary:hover { background: var(--primary); }
   .btn-accent { background: var(--accent); color: #fff; }
   .btn-accent:hover { background: #b45309; }
+  .btn-danger { background: #dc2626; color: #fff; }
+  .btn-danger:hover { background: #b91c1c; }
   .btn-wa { background: #16a34a; color: #fff; padding: 5px 10px; font-size: 12px; border-radius: 6px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
   .btn-wa:hover { background: #15803d; }
   .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; border: 1px solid var(--border); background: #fff; color: var(--text); cursor: pointer; font-weight: 600; }
@@ -62,6 +68,16 @@
     display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
     font-size: 12px; font-weight: 600; background: var(--primary-soft); color: var(--primary);
   }
+
+  /* Login Card */
+  .login-wrap { max-width: 430px; margin: 40px auto; }
+  .login-card {
+    background: #fff; border-radius: 16px; padding: 28px 26px; box-shadow: 0 10px 30px rgba(27,67,50,0.12);
+    border-top: 5px solid var(--primary-mid);
+  }
+  .login-card h2 { color: var(--primary); font-size: 20px; margin-bottom: 4px; }
+  .login-card .sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+  .login-err { background: var(--red-bg); color: var(--red-tx); padding: 9px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; margin-bottom: 12px; display: none; }
 
   /* KPI Grid */
   .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 16px; }
@@ -113,7 +129,7 @@
   .tag-nj { background: #fef3c7; color: #92400e; font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px; margin-left: 4px; }
   .warn-txt { font-size: 11.5px; color: #b45309; margin-top: 2px; }
 
-  /* Personal Profile View (Mode ?nip= dari BADAK Dapeg) */
+  /* Personal Profile View */
   .personal-wrap { max-width: 860px; margin: 0 auto; }
   .p-card {
     background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.07); margin-bottom: 16px;
@@ -130,9 +146,7 @@
   .prog-wrap { margin: 14px 0 18px; }
   .prog-bar { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
   .prog-fill { height: 100%; background: linear-gradient(90deg, var(--primary-mid), #10b981); border-radius: 999px; transition: width .3s; }
-  .sim-panel {
-    background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 14px;
-  }
+  .sim-panel { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 14px; }
   .checklist { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin-top: 10px; }
   .checklist li { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 12.5px; }
 
@@ -149,11 +163,11 @@
   .modal-body { padding: 20px; }
   .modal-footer { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
   .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .form-group { display: flex; flex-direction: column; gap: 4px; }
+  .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
   .form-group.full { grid-column: 1 / -1; }
   .form-group label { font-size: 12px; font-weight: 600; color: var(--muted); }
   .form-group input, .form-group select, .form-group textarea {
-    padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
+    padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 13.5px;
   }
   .readonly-box {
     background: #f1f5f9; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;
@@ -176,40 +190,35 @@
 
 <header>
   <div class="brand">
-    <h1>🦏 BADAK KP — Early Warning System Kenaikan Pangkat</h1>
-    <p>Terintegrasi 2 Arah dengan BADAK Dapeg • BRMP Banten (PerBKN 3/2023 & PerBKN 4/2025)</p>
+    <h1>BADAK KP — Early Warning System Kenaikan Pangkat</h1>
+    <p>Terintegrasi BADAK Dapeg • BRMP Banten (PerBKN 3/2023 &amp; PerBKN 4/2025)</p>
   </div>
-  <div class="header-actions no-print" id="headerActions">
-    <button class="btn btn-accent" onclick="loadFromSheet()">🔄 Muat Ulang Dapeg</button>
-    <button class="btn btn-light" onclick="openSyncModal()">⚙ Pengaturan & Migrasi</button>
-    <button class="btn btn-light" onclick="exportCSV()">⬇ Export CSV</button>
-    <button class="btn btn-light" onclick="window.print()">🖨 Cetak A4</button>
-  </div>
+  <!-- Tombol header dirender DINAMIS sesuai role (Admin vs Pegawai vs Belum Login) -->
+  <div class="header-actions no-print" id="headerActions"></div>
 </header>
 
 <div class="container">
-  <div class="reg-banner">
-    <div><strong>Regulasi Aktif:</strong> PP 99/2000 jo. PP 12/2002 • PerBKN 3/2023 (AK & Jenjang) • PerBKN 2/2025 • PerBKN 4/2025 (12 Periode KP Tanggal 1/Bulan, Cut-off SIASN Tgl 15 H-1)</div>
+  <div class="reg-banner" id="regBanner">
+    <div><strong>Regulasi Aktif:</strong> PP 99/2000 jo. PP 12/2002 • PerBKN 3/2023 (AK &amp; Jenjang) • PerBKN 2/2025 • PerBKN 4/2025 (12 Periode KP Tanggal 1/Bulan)</div>
     <div style="display:flex;gap:8px;align-items:center;">
-      <span class="sync-pill" id="syncBadge">⏳ Menghubungkan ke Data_Pegawai...</span>
+      <span class="sync-pill" id="syncBadge">🔒 Menunggu verifikasi akses...</span>
       <span id="todayLabel" style="font-weight:700;color:var(--primary)"></span>
     </div>
   </div>
 
-  <!-- Container Utama (bisa berubah ke Mode Profil Pribadi atau Mode Admin EWS) -->
   <div id="appRoot">
     <div class="loading-box">
       <div style="font-size:28px;margin-bottom:8px;">⏳</div>
-      <strong>Memuat data dari BADAK Dapeg (Data_Pegawai + DATA_KP)...</strong>
+      <strong>Memeriksa sesi login...</strong>
     </div>
   </div>
 </div>
 
-<!-- Modal Edit Admin (Data Master Read-Only dari Dapeg, Data KP Editable + Auto Write-Back) -->
+<!-- Modal Edit Admin (Hanya bisa dibuka oleh Role Admin) -->
 <div class="modal-backdrop" id="formModal">
   <div class="modal">
     <div class="modal-header">
-      <h3 id="modalTitle">Edit Data KP & Simulasi</h3>
+      <h3 id="modalTitle">Edit Data KP &amp; Simulasi</h3>
       <button class="btn btn-light" onclick="closeModal('formModal')">✕</button>
     </div>
     <div class="modal-body">
@@ -270,32 +279,31 @@
     <div class="modal-footer">
       <span id="saveMsg" style="margin-right:auto;font-size:12.5px;font-weight:600;"></span>
       <button class="btn-sm" onclick="closeModal('formModal')">Batal</button>
-      <button class="btn btn-primary" id="btnSaveEmp" onclick="saveEmployeeAndSync()">💾 Simpan & Sinkron ke Dapeg</button>
+      <button class="btn btn-primary" id="btnSaveEmp" onclick="saveEmployeeAndSync()">💾 Simpan &amp; Sinkron ke Dapeg</button>
     </div>
   </div>
 </div>
 
-<!-- Modal Pengaturan & Migrasi Awal Excel -->
+<!-- Modal Pengaturan & Migrasi (Hanya bisa dibuka oleh Role Admin) -->
 <div class="modal-backdrop" id="syncModal">
   <div class="modal" style="max-width:560px">
     <div class="modal-header">
-      <h3>⚙ Pengaturan Koneksi & Migrasi Awal</h3>
+      <h3>⚙ Pengaturan Koneksi &amp; Migrasi Awal (Admin)</h3>
       <button class="btn btn-light" onclick="closeModal('syncModal')">✕</button>
     </div>
     <div class="modal-body">
       <div class="form-group" style="margin-bottom:14px;">
-        <label>URL Web App Apps Script (Pilihan 1 — berakhiran /exec)</label>
+        <label>URL Web App Apps Script (berakhiran /exec)</label>
         <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
-        <small style="color:var(--muted)">Disimpan di browser ini. Untuk permanen bagi semua pegawai, tempel juga di konstanta <code>GAS_WEBAPP_URL</code> dalam file index.html.</small>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
-        <button class="btn btn-primary" onclick="saveGasUrlAndReload()">💾 Simpan URL & Tarik Data</button>
+        <button class="btn btn-primary" onclick="saveGasUrlAndReload()">💾 Simpan URL &amp; Muat Ulang</button>
         <button class="btn btn-accent" onclick="pushAllWriteBack()">⬆ Sinkron Semua Proyeksi ke Dapeg</button>
       </div>
       <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
       <h4 style="color:var(--primary);margin-bottom:6px;">📥 Migrasi 1-Klik dari File Excel Referensi (45 Pegawai)</h4>
       <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
-        Jika tab <code>DATA_KP</code> di Spreadsheet masih kosong, klik tombol ini untuk mencocokkan nama 45 pegawai dari file Excel proyeksi AK dengan <code>Data_Pegawai</code> lalu langsung mengisinya ke <code>DATA_KP</code> + memperbarui kolom <code>Rencana KP</code> &amp; <code>TMT KP</code> di BADAK Dapeg.
+        Mencocokkan nama 45 pegawai dari Excel proyeksi AK dengan <code>Data_Pegawai</code> lalu mengisi <code>DATA_KP</code> &amp; memperbarui <code>Rencana KP</code> / <code>TMT KP</code> di BADAK Dapeg.
       </p>
       <button class="btn-sm" onclick="runInitialExcelMigration()">⚡ Isi Awal DATA_KP dari 45 Data Excel</button>
       <div id="syncStatus" style="margin-top:12px;font-size:12.5px;font-weight:600;"></div>
@@ -305,17 +313,16 @@
 
 <script>
 // =========================================================================
-// KONFIGURASI WAJIB (EDIT 2 BARIS INI SEBELUM UPLOAD KE CLOUDFLARE / GITHUB)
+// KONFIGURASI WAJIB (EDIT SESUAI DEPLOYMENT ANDA)
 // =========================================================================
-const GAS_WEBAPP_URL = 'TEMPEL_URL_WEBAPP_EXEC_PILIHAN_1_DI_SINI';
-const ADMIN_NIPS = [
-  // Masukkan NIP Admin Kepegawaian Bagian TU agar tetap melihat semua pegawai saat klik dari Dapeg
-  // Contoh: '198501012010011001'
+const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwFX-GvY_MWwmMz-lP5AshN6C8G2RdxNiRI2_74uC26f7WOinP40Shji_pSM0IgRIXW/exec';
+const ADMIN_NIPS = [ '198202172009011005, 198812092018012001, 199905242025051001'
+  // Masukkan NIP Admin Kepegawaian Bagian TU (harus SAMA dengan ADMIN_NIPS di Code.gs!)
+  // Contoh: '198202172009011005'
 ];
-const WA_ADMIN_TU = ''; // Opsional: No WA Admin TU (format 628xxx) untuk tombol tanya Admin di mode pegawai
+const WA_ADMIN_TU = '6287778444442'; // Opsional: No WA Admin TU (format 628xxx)
 // =========================================================================
 
-// Data referensi AK dari Excel awal (hanya dipakai saat Admin menekan tombol Migrasi 1-Klik)
 const EXCEL_SEED_AK = [{"nama": "Andry Polos, S.Kom., M.Si.", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "ST. Rukmini, S.P., M.Si.", "kat": "Keahlian", "ak": 53.125, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Septi Kusumawati, S.P., M.Sc.", "kat": "Keahlian", "ak": 12.5, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Kartono, S.P., M.Si.", "kat": "Keahlian", "ak": 362.639, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Dewi Haryani, S.Pi., M.Si.", "kat": "Keahlian", "ak": 2.954, "perAk": "Juni 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Rika Jayanti Malik, S.ST., M.Sc.", "kat": "Keahlian", "ak": 18.75, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Dr. Angelita Puji Lestari, S.P., M.Si.", "kat": "Keahlian", "ak": 157.0, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Iin Setyowati, S.P., M.Sc.", "kat": "Keahlian", "ak": 218.652, "perAk": "Juli 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Dewi Widiyastuti, S.P.", "kat": "Keahlian", "ak": 147.154, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Ahmad Fauzan, S.ST., M.P.", "kat": "Keahlian", "ak": 18.75, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "RR. Ragilsari Pertiwi Susianti, S.E.", "kat": "Keahlian", "ak": 100.0, "perAk": "", "pred": "Baik", "formasi": "Tidak Tersedia", "ukom": "Perlu Cek", "catatan": "Tidak Tersedia Peta Jabatan"}, {"nama": "Ahmad Muhtami Alfarizi, A.Md., S.PKP.", "kat": "Keahlian", "ak": 157.225, "perAk": "Desember 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Eka Yuli Susanti, S.ST., M.P.", "kat": "Keahlian", "ak": 91.136, "perAk": "Desember 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Eka Rastiyanto Amrullah, S.P., M.Agr.", "kat": "Keahlian", "ak": 123.337, "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Tian Mulyaqin, S.P., M.Agr.", "kat": "", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Nofri Amin, S.ST., M.P.", "kat": "Keahlian", "ak": 143.065, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Silvia Yuniarti, S.P., M.P.", "kat": "Keahlian", "ak": 105.685, "perAk": "Juni 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Yati Astuti, S.P., M.Si.", "kat": "Keahlian", "ak": 119.792, "perAk": "September 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Rasyid Warsito, A.Md.", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Hijriah Mutmainah, S.P.", "kat": "Keahlian", "ak": 105.479, "perAk": "September 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Sri Lestari, S.TP., M.Si.", "kat": "Keahlian", "ak": 106.231, "perAk": "September 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Nita Winanti, S.P.", "kat": "Keahlian", "ak": 76.045, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Budi Purwono, S.A.P.", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Marharani Sesotyaning Putri, A.Md.", "kat": "Keterampilan", "ak": 51.727, "perAk": "September 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Yusup Sopian Hidayat, S.Tr.P.", "kat": "Keahlian", "ak": 30.209, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Suhartin", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Nurjumatti", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Nina Rosiana", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Nepi Andriani, S.M.", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Usman Wahyudi", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Raden Doni Purnomo Safrul", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Jimmy Hendriansyah, S.M.", "kat": "Keterampilan", "ak": 0.0, "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Dwi Fitriani, A.Md.", "kat": "Keterampilan", "ak": 28.658, "perAk": "Desember 2023", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Adung", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Imron Rohadi", "kat": "Bukan JF", "ak": "", "perAk": "", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Tidak Perlu", "catatan": ""}, {"nama": "Asep Sutiawan", "kat": "Keterampilan", "ak": 13.129, "perAk": "Desember 2025", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Ani Pullaila, S.P., M.Agr.", "kat": "Keahlian", "ak": 135.742, "perAk": "Desember 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Dhyas Tanjung Prabowo Putri, S.T.P.", "kat": "Keahlian", "ak": 12.5, "perAk": "April 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Riski Sri Mahanani, S.T.P.", "kat": "Keahlian", "ak": 12.5, "perAk": "April 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Ahmad Rohman Firdaus, S.Ak.", "kat": "Keahlian", "ak": 12.5, "perAk": "April 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Dinda Evia Febrianti, S.P.", "kat": "Keahlian", "ak": 12.5, "perAk": "April 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Achmad Fauzan Azhar, S.P.", "kat": "Keahlian", "ak": 12.5, "perAk": "April 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Azwa Nurul A'isyah, S.I.Kom.", "kat": "Keahlian", "ak": 12.5, "perAk": "April 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Muhamad Safari, S.M.", "kat": "Keahlian", "ak": 12.5, "perAk": "April 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}, {"nama": "Alfian Hanafi, S.T.P.", "kat": "Keahlian", "ak": 12.5, "perAk": "April 2026", "pred": "Baik", "formasi": "Perlu Cek", "ukom": "Perlu Cek", "catatan": ""}];
 
 const GOL_ORDER = ['IIA','IIB','IIC','IID','IIIA','IIIB','IIIC','IIID','IVA','IVB','IVC','IVD','IVE'];
@@ -351,10 +358,9 @@ const PRED_MULT = { 'Sangat Baik':1.5, 'Baik':1.0, 'Butuh Perbaikan':0.75, 'Kura
 const BULAN_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const BULAN_SHORT = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 
-const urlParams = new URLSearchParams(window.location.search);
-const urlNip = (urlParams.get('nip') || '').trim();
-const isPersonalMode = Boolean(urlNip) && !ADMIN_NIPS.includes(urlNip);
-
+// State Sesi & Role (Default-Deny: wajib terverifikasi)
+let currentSession = null; // { nip, nama, role: 'admin' | 'pegawai', fromDapeg: bool }
+let adminPreviewSelf = false; // Toggle khusus Admin untuk melihat tampilan versi pegawai
 let employees = [];
 let state = { filterEws: 'ALL', filterKat: 'ALL', filterPns: 'PNS', search: '', sort: 'tmt_asc' };
 
@@ -387,7 +393,7 @@ function nextKpPeriod(d) {
 
 function parsePeriodeAk(str) {
   if (!str) return null;
-  let s = String(str).trim().replace(/–/g, '-');
+  let s = String(str).trim().replace(/\u2013/g, '-');
   if (s.includes('-')) s = s.split('-').pop().trim();
   const parts = s.split(/\s+/);
   if (parts.length < 2) return null;
@@ -529,61 +535,251 @@ function buildWaLink(c) {
   return phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
 }
 
-// ================= LOAD DATA FROM APPS SCRIPT (PILIHAN 1) =================
-async function loadFromSheet() {
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ================= AUTH & BOOTSTRAP =================
+async function initAuth() {
   const url = getGasUrl();
-  const badge = document.getElementById('syncBadge');
   if (!url) {
-    badge.textContent = '⚠ URL Apps Script belum diatur';
+    renderHeader(null);
+    document.getElementById('syncBadge').textContent = '⚠ URL Apps Script belum diatur';
     document.getElementById('appRoot').innerHTML = `
-      <div class="loading-box">
-        <div style="font-size:32px;margin-bottom:8px;">🔗</div>
-        <h3>Hubungkan BADAK KP ke Apps Script Anda</h3>
-        <p style="color:var(--muted);margin:8px 0 16px;">Klik tombol di bawah untuk menempelkan URL Web App (<code>/exec</code>) dari Pilihan 1.</p>
-        <button class="btn btn-primary" onclick="openSyncModal()">⚙ Masukkan URL Web App</button>
+      <div class="login-wrap">
+        <div class="login-card">
+          <h2>🔗 Setup Awal BADAK KP</h2>
+          <p class="sub">Tempelkan URL Web App Apps Script (<code>/exec</code>) terlebih dahulu untuk mengaktifkan sistem.</p>
+          <div class="form-group">
+            <label>URL Web App (/exec)</label>
+            <input type="url" id="setupGasUrl" placeholder="https://script.google.com/macros/s/.../exec">
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="saveInitialUrl()">Simpan &amp; Lanjut</button>
+        </div>
       </div>`;
     return;
   }
 
-  badge.textContent = '⏳ Menyinkronkan dengan Data_Pegawai...';
+  const params = new URLSearchParams(window.location.search);
+  const urlNip = (params.get('nip') || '').trim();
+
+  // 1. Jika dibuka dari klik Kartu Pangkat BADAK Dapeg (?nip=...)
+  if (urlNip && /^\d{18}$/.test(urlNip)) {
+    const isAdmin = ADMIN_NIPS.includes(urlNip);
+    currentSession = {
+      nip: urlNip,
+      nama: '',
+      role: isAdmin ? 'admin' : 'pegawai',
+      fromDapeg: true
+    };
+    sessionStorage.setItem('badak_kp_session', JSON.stringify(currentSession));
+    await loadDataForSession();
+    return;
+  }
+
+  // 2. Cek sesi login yang masih tersimpan di sessionStorage
+  const saved = sessionStorage.getItem('badak_kp_session');
+  if (saved) {
+    try {
+      currentSession = JSON.parse(saved);
+      if (currentSession && currentSession.nip) {
+        await loadDataForSession();
+        return;
+      }
+    } catch (_) {}
+  }
+
+  // 3. Default-Deny: tidak ada ?nip= dan belum login -> Tampilkan halaman Login!
+  renderLoginScreen();
+}
+
+function saveInitialUrl() {
+  const v = (document.getElementById('setupGasUrl')?.value || '').trim();
+  if (!v) return alert('Masukkan URL /exec terlebih dahulu.');
+  localStorage.setItem('badak_kp_gas_url', v);
+  initAuth();
+}
+
+function renderLoginScreen(errMsg = '') {
+  currentSession = null;
+  employees = [];
+  renderHeader(null);
+  document.getElementById('syncBadge').textContent = '🔒 Silakan Login';
+  document.getElementById('appRoot').innerHTML = `
+    <div class="login-wrap">
+      <div class="login-card">
+        <h2>🔐 Login BADAK KP</h2>
+        <p class="sub">Gunakan <strong>NIP / Username</strong> dan <strong>Password / PIN</strong> yang sama dengan aplikasi BADAK Dapeg.</p>
+        <div class="login-err" id="loginErr" style="${errMsg ? 'display:block' : ''}">${errMsg}</div>
+        <form onsubmit="handleManualLogin(event)">
+          <div class="form-group">
+            <label>NIP atau Username</label>
+            <input type="text" id="loginId" required autocomplete="username" placeholder="19xxxxxxxxxxxxxx">
+          </div>
+          <div class="form-group">
+            <label>Password / PIN</label>
+            <input type="password" id="loginPass" required autocomplete="current-password" placeholder="Masukkan Password / PIN">
+          </div>
+          <button type="submit" id="btnLogin" class="btn btn-primary" style="width:100%;justify-content:center;padding:10px;margin-top:6px;">
+            Masuk ke BADAK KP
+          </button>
+        </form>
+        <p style="font-size:11.5px;color:var(--muted);margin-top:14px;text-align:center;">
+          Akses otomatis tanpa login tersedia langsung melalui klik kartu <strong>Pangkat / Golongan</strong> di aplikasi BADAK Dapeg.
+        </p>
+      </div>
+    </div>`;
+}
+
+async function handleManualLogin(ev) {
+  ev.preventDefault();
+  const idVal = document.getElementById('loginId').value.trim();
+  const passRaw = document.getElementById('loginPass').value;
+  const errEl = document.getElementById('loginErr');
+  const btn = document.getElementById('btnLogin');
+  errEl.style.display = 'none';
+  btn.disabled = true;
+  btn.textContent = '⏳ Memverifikasi...';
+
   try {
-    const qs = isPersonalMode ? `?nip=${encodeURIComponent(urlNip)}` : '';
+    const passHash = await sha256Hex(passRaw);
+    const res = await fetch(getGasUrl(), {
+      method: 'POST',
+      body: JSON.stringify({ action: 'login', identifier: idVal, password: passRaw, passwordHash: passHash })
+    });
+    const data = await res.json();
+    if (data.status !== 'ok') throw new Error(data.message || 'NIP/Username atau Password salah');
+
+    const roleFromServer = data.role === 'admin' || ADMIN_NIPS.includes(String(data.nip).trim()) ? 'admin' : 'pegawai';
+    currentSession = {
+      nip: String(data.nip).trim(),
+      nama: data.nama || '',
+      role: roleFromServer,
+      fromDapeg: false
+    };
+    sessionStorage.setItem('badak_kp_session', JSON.stringify(currentSession));
+    await loadDataForSession();
+  } catch (err) {
+    errEl.textContent = '❌ ' + err.message;
+    errEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Masuk ke BADAK KP';
+  }
+}
+
+function logoutSession() {
+  sessionStorage.removeItem('badak_kp_session');
+  currentSession = null;
+  employees = [];
+  adminPreviewSelf = false;
+  if (window.location.search) {
+    window.history.replaceState({}, '', window.location.pathname);
+  }
+  renderLoginScreen();
+}
+
+function toggleAdminPreview() {
+  if (!currentSession || currentSession.role !== 'admin') return;
+  adminPreviewSelf = !adminPreviewSelf;
+  renderHeader(currentSession);
+  if (adminPreviewSelf) renderPersonalView();
+  else renderAdminView();
+}
+
+function renderHeader(session) {
+  const el = document.getElementById('headerActions');
+  if (!session) {
+    el.innerHTML = '';
+    return;
+  }
+  if (session.role === 'admin') {
+    el.innerHTML = `
+      <span class="role-chip">🛡 Admin TU</span>
+      <button class="btn btn-light" onclick="toggleAdminPreview()">${adminPreviewSelf ? '📊 Kembali ke Dashboard Admin' : '👤 Lihat Data Saya'}</button>
+      ${!adminPreviewSelf ? `
+        <button class="btn btn-accent" onclick="loadDataForSession()">🔄 Muat Ulang</button>
+        <button class="btn btn-light" onclick="openSyncModal()">⚙ Pengaturan &amp; Migrasi</button>
+        <button class="btn btn-light" onclick="exportCSV()">⬇ Export CSV</button>
+      ` : ''}
+      <button class="btn btn-light" onclick="window.print()">🖨 Cetak</button>
+      <button class="btn btn-danger" onclick="logoutSession()">🚪 Keluar</button>
+    `;
+  } else {
+    // ROLE PEGAWAI: Hanya boleh lihat data sendiri & cetak
+    el.innerHTML = `
+      <span class="role-chip">👤 Mode Pegawai</span>
+      <button class="btn btn-light" onclick="window.print()">🖨 Cetak Proyeksi Saya</button>
+      <button class="btn btn-light" onclick="logoutSession()">🚪 Keluar</button>
+    `;
+  }
+}
+
+// ================= LOAD DATA SESUAI ROLE =================
+async function loadDataForSession() {
+  if (!currentSession) return renderLoginScreen();
+  const url = getGasUrl();
+  const badge = document.getElementById('syncBadge');
+  badge.textContent = '⏳ Memuat data dari BADAK Dapeg...';
+  document.getElementById('appRoot').innerHTML = `
+    <div class="loading-box">
+      <div style="font-size:28px;margin-bottom:8px;">⏳</div>
+      <strong>Memuat data Kenaikan Pangkat...</strong>
+    </div>`;
+
+  try {
+    // Kirim requesterNip ke Apps Script agar server juga membatasi data sesuai role!
+    const qs = `?requesterNip=${encodeURIComponent(currentSession.nip)}&nip=${encodeURIComponent(currentSession.nip)}`;
     const res = await fetch(url + qs);
     const data = await res.json();
     if (data.status !== 'ok') throw new Error(data.message || 'Respon tidak valid');
-    employees = data.records || [];
-    badge.textContent = `✅ Terhubung Dapeg (${employees.length} pegawai)`;
-    renderApp();
+
+    // Hormati role dari server jika tersedia
+    if (data.role === 'admin' || data.role === 'pegawai') {
+      currentSession.role = data.role;
+      sessionStorage.setItem('badak_kp_session', JSON.stringify(currentSession));
+    }
+
+    let recs = data.records || [];
+    // Double-lock di frontend: jika role pegawai, pastikan HANYA 1 record miliknya
+    if (currentSession.role !== 'admin') {
+      recs = recs.filter(r => String(r.nip).trim() === currentSession.nip);
+    }
+
+    employees = recs;
+    const selfRec = employees.find(r => String(r.nip).trim() === currentSession.nip);
+    if (selfRec && !currentSession.nama) currentSession.nama = selfRec.nama;
+
+    renderHeader(currentSession);
+
+    if (currentSession.role === 'admin') {
+      badge.textContent = `✅ Admin Terhubung (${employees.length} pegawai)`;
+      if (adminPreviewSelf) renderPersonalView();
+      else renderAdminView();
+    } else {
+      badge.textContent = `✅ Profil Pribadi (${currentSession.nip})`;
+      renderPersonalView();
+    }
   } catch (err) {
-    badge.textContent = '❌ Gagal terhubung ke Sheet';
+    badge.textContent = '❌ Gagal memuat data';
+    renderHeader(currentSession);
     document.getElementById('appRoot').innerHTML = `
       <div class="loading-box">
         <div style="font-size:28px;margin-bottom:8px;">❌</div>
         <strong>Gagal memuat data: ${err.message}</strong>
-        <p style="color:var(--muted);margin:8px 0 14px;">Pastikan URL Web App benar dan akses deployment diatur ke <em>Anyone</em>.</p>
-        <button class="btn btn-primary" onclick="openSyncModal()">⚙ Periksa URL</button>
+        <p style="color:var(--muted);margin:8px 0 14px;">Pastikan koneksi internet &amp; deployment Apps Script aktif.</p>
+        <button class="btn btn-primary" onclick="loadDataForSession()">🔄 Coba Lagi</button>
       </div>`;
   }
 }
 
-function renderApp() {
-  if (isPersonalMode) {
-    document.getElementById('headerActions').innerHTML = `
-      <button class="btn btn-light" onclick="window.print()">🖨 Cetak Proyeksi Saya</button>
-      <button class="btn btn-light" onclick="window.close()">✕ Tutup</button>
-    `;
-    renderPersonalView();
-  } else {
-    renderAdminView();
-  }
-}
-
-// ================= MODE 1: PROFIL PRIBADI (?nip= DARI BADAK DAPEG) =================
+// ================= MODE PEGAWAI (DATA SENDIRI SAJA) =================
 function renderPersonalView(simPred = null) {
   const root = document.getElementById('appRoot');
-  const emp = employees.find(e => String(e.nip).trim() === urlNip) || employees[0];
+  const emp = employees.find(e => String(e.nip).trim() === currentSession.nip);
   if (!emp) {
-    root.innerHTML = `<div class="loading-box"><strong>Data pegawai dengan NIP ${urlNip} tidak ditemukan di Data_Pegawai.</strong></div>`;
+    root.innerHTML = `<div class="loading-box"><strong>Data pegawai dengan NIP ${currentSession.nip} tidak ditemukan di Data_Pegawai.</strong></div>`;
     return;
   }
 
@@ -647,7 +843,7 @@ function renderPersonalView(simPred = null) {
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
                 <div>
                   <strong>🎯 Simulasi "What-If" Predikat Kinerja</strong>
-                  <div style="font-size:12px;color:var(--muted);">Coba ubah predikat kinerja untuk melihat percepatan TMT KP Anda (tidak mengubah data resmi):</div>
+                  <div style="font-size:12px;color:var(--muted);">Ubah predikat kinerja untuk melihat estimasi percepatan TMT KP Anda (hanya simulasi, tidak mengubah data resmi):</div>
                 </div>
                 <select onchange="renderPersonalView(this.value)" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);font-weight:600;">
                   ${['Sangat Baik','Baik','Butuh Perbaikan','Kurang','Sangat Kurang'].map(p =>
@@ -686,8 +882,9 @@ function renderPersonalView(simPred = null) {
   `;
 }
 
-// ================= MODE 2: DASHBOARD ADMIN EWS =================
+// ================= MODE ADMIN (SEMUA FITUR & SEMUA PEGAWAI) =================
 function renderAdminView() {
+  if (!currentSession || currentSession.role !== 'admin') return renderPersonalView();
   const root = document.getElementById('appRoot');
   const computed = employees.map(e => computeKP(e));
   const pnsOnly = computed.filter(c => !c.isNonPns);
@@ -822,8 +1019,9 @@ function setFilter(key, val) { state[key] = val; renderAdminView(); }
 function setSearch(val) { state.search = val.toLowerCase(); renderAdminView(); const el = document.getElementById('searchBox'); if (el) { el.focus(); el.setSelectionRange(val.length, val.length); } }
 function resetFilters() { state = { filterEws:'ALL', filterKat:'ALL', filterPns:'PNS', search:'', sort:'tmt_asc' }; renderAdminView(); }
 
-// ================= MODAL EDIT & 2-WAY WRITE-BACK =================
+// ================= MODAL EDIT & WRITE-BACK (KHUSUS ADMIN) =================
 function openFormModal(nip) {
+  if (!currentSession || currentSession.role !== 'admin') return;
   const emp = employees.find(e => String(e.nip).trim() === String(nip).trim());
   if (!emp) return;
   document.getElementById('editNip').value = emp.nip;
@@ -835,7 +1033,7 @@ function openFormModal(nip) {
     <div><strong>Golongan &amp; TMT:</strong> ${GOL_LABEL[emp.gol] || emp.gol} (${emp.tmt || '-'})</div>
     <div><strong>Jabatan:</strong> ${emp.jabatan || '-'}</div>
     <div><strong>Pendidikan / Unit:</strong> ${emp.pendidikan || '-'} / ${emp.unit || '-'}</div>
-    <div style="grid-column:1/-1;color:var(--primary-mid);font-size:11.5px;">🔒 Data master di atas ditarik otomatis dari <strong>BADAK Dapeg (Data_Pegawai)</strong> untuk mencegah duplikasi.</div>
+    <div style="grid-column:1/-1;color:var(--primary-mid);font-size:11.5px;">🔒 Data master ditarik otomatis dari <strong>BADAK Dapeg (Data_Pegawai)</strong>.</div>
   `;
 
   document.getElementById('fKat').value = emp.kat || '';
@@ -864,7 +1062,7 @@ function updateSimPreview() {
   };
   const c = computeKP(tmp);
   document.getElementById('simPreview').innerHTML = `
-    <h4>📊 Preview Proyeksi Otomatis (Akan langsung ditulis balik ke BADAK Dapeg)</h4>
+    <h4>📊 Preview Proyeksi Otomatis (Akan ditulis balik ke BADAK Dapeg)</h4>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12.5px;">
       <div>Rencana KP (Dapeg): <strong>${PANGKAT_LABEL[c.nextGol] || '-'}, ${GOL_LABEL[c.nextGol] || '-'}</strong></div>
       <div>TMT KP (Dapeg): <strong style="color:var(--primary)">${fmtDapegDate(c.tmtKP) || '-'}</strong></div>
@@ -877,6 +1075,7 @@ function updateSimPreview() {
 }
 
 async function saveEmployeeAndSync() {
+  if (!currentSession || currentSession.role !== 'admin') return alert('Akses khusus Admin.');
   const nip = document.getElementById('editNip').value;
   const idx = employees.findIndex(e => String(e.nip).trim() === String(nip).trim());
   if (idx < 0) return;
@@ -895,16 +1094,15 @@ async function saveEmployeeAndSync() {
   const c = computeKP(updated);
   const payload = { ...updated, nextGol: c.nextGol || '', tmtKpLabel: fmtDapegDate(c.tmtKP) };
 
-  const url = getGasUrl();
   const msg = document.getElementById('saveMsg');
   const btn = document.getElementById('btnSaveEmp');
   btn.disabled = true;
   msg.textContent = '⏳ Menyimpan ke DATA_KP & Data_Pegawai...';
 
   try {
-    const res = await fetch(url, {
+    const res = await fetch(getGasUrl(), {
       method: 'POST',
-      body: JSON.stringify({ record: payload })
+      body: JSON.stringify({ action: 'save', actorNip: currentSession.nip, record: payload })
     });
     const data = await res.json();
     if (data.status !== 'ok') throw new Error(data.message);
@@ -918,8 +1116,9 @@ async function saveEmployeeAndSync() {
   }
 }
 
-// ================= PENGATURAN, WRITE-BACK MASSAL & MIGRASI 45 EXCEL =================
+// ================= PENGATURAN & MIGRASI (KHUSUS ADMIN) =================
 function openSyncModal() {
+  if (!currentSession || currentSession.role !== 'admin') return;
   document.getElementById('gasUrlInput').value = getGasUrl();
   document.getElementById('syncStatus').textContent = '';
   document.getElementById('syncModal').classList.add('open');
@@ -932,12 +1131,11 @@ function saveGasUrlAndReload() {
   if (!u) return alert('Tempelkan URL Web App terlebih dahulu.');
   localStorage.setItem('badak_kp_gas_url', u);
   closeModal('syncModal');
-  loadFromSheet();
+  loadDataForSession();
 }
 
 async function pushAllWriteBack() {
-  const url = getGasUrl();
-  if (!url) return alert('URL Apps Script belum diisi.');
+  if (!currentSession || currentSession.role !== 'admin') return;
   const st = document.getElementById('syncStatus');
   const pnsList = employees.filter(e => !isPPPK(e));
   if (!confirm(`Sinkronkan proyeksi Rencana KP & TMT KP untuk ${pnsList.length} PNS ke DATA_KP dan Data_Pegawai?`)) return;
@@ -948,7 +1146,10 @@ async function pushAllWriteBack() {
       const c = computeKP(e);
       return { ...e, nextGol: c.nextGol || '', tmtKpLabel: fmtDapegDate(c.tmtKP) };
     });
-    const res = await fetch(url, { method: 'POST', body: JSON.stringify({ records }) });
+    const res = await fetch(getGasUrl(), {
+      method: 'POST',
+      body: JSON.stringify({ action: 'save', actorNip: currentSession.nip, records })
+    });
     const data = await res.json();
     st.textContent = data.status === 'ok' ? '✅ ' + data.message : '❌ ' + data.message;
   } catch (err) {
@@ -957,15 +1158,13 @@ async function pushAllWriteBack() {
 }
 
 function cleanNameKey(s) {
-  // Ambil nama inti sebelum koma pertama, hapus gelar depan umum (Dr., Ir., Hj., RR., ST.)
   return String(s || '').split(',')[0]
     .replace(/\b(dr\.?|ir\.?|hj\.?|h\.?|rr\.?|st\.?)\s+/gi, '')
     .replace(/[^a-z]/gi, '').toLowerCase();
 }
 
 async function runInitialExcelMigration() {
-  const url = getGasUrl();
-  if (!url) return alert('URL Apps Script belum diisi.');
+  if (!currentSession || currentSession.role !== 'admin') return;
   if (!employees.length) return alert('Muat data dari Data_Pegawai terlebih dahulu.');
 
   const seedMap = {};
@@ -992,11 +1191,14 @@ async function runInitialExcelMigration() {
   const st = document.getElementById('syncStatus');
   st.textContent = `⏳ Mengisi ${matched.length} pegawai ke Google Sheets...`;
   try {
-    const res = await fetch(url, { method: 'POST', body: JSON.stringify({ records: matched }) });
+    const res = await fetch(getGasUrl(), {
+      method: 'POST',
+      body: JSON.stringify({ action: 'save', actorNip: currentSession.nip, records: matched })
+    });
     const data = await res.json();
     if (data.status === 'ok') {
       st.textContent = `✅ Migrasi selesai! ${data.message}`;
-      await loadFromSheet();
+      await loadDataForSession();
     } else throw new Error(data.message);
   } catch (err) {
     st.textContent = '❌ Gagal migrasi: ' + err.message;
@@ -1004,6 +1206,7 @@ async function runInitialExcelMigration() {
 }
 
 function exportCSV() {
+  if (!currentSession || currentSession.role !== 'admin') return;
   const computed = employees.filter(e => !isPPPK(e)).map(e => computeKP(e));
   const headers = ['No','NIP','Nama','Unit Kerja','Gol','TMT','Kategori','Jenjang','AK','Periode AK','Predikat','Rencana KP','Naik Jenjang','TMT Proyeksi KP','Periode Usul','Batas Berkas H-2','Status EWS','Catatan'];
   const rows = computed.map((c,i) => [
@@ -1022,7 +1225,7 @@ function exportCSV() {
 // Init
 const today = getToday();
 document.getElementById('todayLabel').textContent = `${today.getDate()} ${BULAN_ID[today.getMonth()]} ${today.getFullYear()}`;
-loadFromSheet();
+initAuth();
 </script>
 </body>
 </html>
