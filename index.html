@@ -542,7 +542,7 @@ async function sha256Hex(str) {
 
 // ================= AUTH & BOOTSTRAP =================
 async function initAuth() {
-  const url = getGasUrl();
+  const urlNip = (params.get('nip') || '').replace(/\D/g, '').trim();
   if (!url) {
     renderHeader(null);
     document.getElementById('syncBadge').textContent = '⚠ URL Apps Script belum diatur';
